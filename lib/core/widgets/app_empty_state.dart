@@ -30,12 +30,12 @@ class AppEmptyState extends StatelessWidget {
             ClipRRect(
               borderRadius: BorderRadius.circular(14),
               child: const SizedBox(
-                width: 220,
-                height: 130,
+                width: 260,
+                height: 160,
                 child: APPhoto(
-                  asset: 'assets/images/court1.jpg',
-                  alignment: Alignment(0, .55),
-                  scrim: .25,
+                  asset: 'assets/images/foto_kosong.jpg',
+                  alignment: Alignment(0, -.5),
+                  scrim: 0,
                 ),
               ),
             ),
@@ -43,7 +43,7 @@ class AppEmptyState extends StatelessWidget {
             Text(
               title,
               textAlign: TextAlign.center,
-              style:  TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+              style:  TextStyle(fontFamily: 'Display', 
                 fontSize: 20.7,
                 fontWeight: FontWeight.w800,
                 color: APColors.ink,

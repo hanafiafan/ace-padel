@@ -1,5 +1,6 @@
 import '../core/widgets/ap_shape.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../core/widgets/ap_decor.dart';
 import '../data.dart';
@@ -106,7 +107,7 @@ class _VenueDashboardScreenState extends State<VenueDashboardScreen>
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
           title: Text(
             'Tutup Slot $slot?',
-            style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontWeight: FontWeight.w800, fontSize: 20.7),
+            style: const TextStyle(fontFamily: 'Display', fontWeight: FontWeight.w800, fontSize: 20.7),
           ),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -207,7 +208,7 @@ class _VenueDashboardScreenState extends State<VenueDashboardScreen>
         backgroundColor: AP.surface,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         title: Text('Booking Walk-in $slot',
-            style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontWeight: FontWeight.w800, fontSize: 20.7)),
+            style: const TextStyle(fontFamily: 'Display', fontWeight: FontWeight.w800, fontSize: 20.7)),
         content: TextField(
           controller: ctrl,
           decoration: InputDecoration(
@@ -243,6 +244,7 @@ class _VenueDashboardScreenState extends State<VenueDashboardScreen>
       backgroundColor: AP.cloud,
       appBar: AppBar(
         backgroundColor: AP.blueDark,
+        systemOverlayStyle: SystemUiOverlayStyle.light,
         elevation: 0,
         toolbarHeight: 68,
         leading: IconButton(
@@ -255,7 +257,7 @@ class _VenueDashboardScreenState extends State<VenueDashboardScreen>
           children: [
             const Text(
               'PORTAL PENGELOLA',
-              style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, height: 1.1,
+              style: TextStyle(fontFamily: 'Display', height: 1.1,
                 color: Colors.white,
                 fontSize: 19.55,
                 fontWeight: FontWeight.w800,
@@ -399,7 +401,7 @@ class _VenueDashboardScreenState extends State<VenueDashboardScreen>
                   const SizedBox(width: 10),
                    Text(
                     'PEMINDAI TIKET MASUK',
-                    style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                    style: TextStyle(fontFamily: 'Display', 
                       fontSize: 18.4,
                       fontWeight: FontWeight.w800,
                       color: AP.ink,
@@ -1156,7 +1158,7 @@ class _VenueDashboardScreenState extends State<VenueDashboardScreen>
               const SizedBox(height: 8),
               Text(
                 'Rp$revenue.000',
-                style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                style: const TextStyle(fontFamily: 'Display', 
                   color: AP.lime,
                   fontSize: 31.36,
                   fontWeight: FontWeight.w800,
@@ -1293,7 +1295,7 @@ class _VenueDashboardScreenState extends State<VenueDashboardScreen>
           const SizedBox(height: 10),
           Text(
             value,
-            style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+            style: TextStyle(fontFamily: 'Display', 
               fontSize: 20.7,
               fontWeight: FontWeight.w800,
               color: color,

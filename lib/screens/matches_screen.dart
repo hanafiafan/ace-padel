@@ -64,7 +64,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
               const SizedBox(height: 18),
               const Text(
                 'BUAT MATCH MABAR BARU',
-                style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 20.7, fontWeight: FontWeight.w800),
+                style: TextStyle(fontFamily: 'Display', fontSize: 20.7, fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 16),
               TextField(
@@ -169,7 +169,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
                     shape: const ChamferBorder(br: 10, tl: 10),
                   ),
                   child: const Text('PUBLIKASIKAN MATCH',
-                      style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontWeight: FontWeight.w800, fontSize: 18.4)),
+                      style: TextStyle(fontFamily: 'Display', fontWeight: FontWeight.w800, fontSize: 18.4)),
                 ),
               ),
             ],
@@ -194,7 +194,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
               'MABAR & CARI LAWAN',
               style: TextStyle(
                 fontFamily: 'Display',
-                fontStyle: FontStyle.italic,
+
                 fontWeight: FontWeight.w900,
                 fontSize: 22,
                 color: AP.ink,
@@ -243,7 +243,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
                         children: [
                           Text(
                             'MAIN BARENG KOMUNITAS',
-                            style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                            style: TextStyle(fontFamily: 'Display', 
                               color: Colors.white,
                               fontSize: 19.55,
                               fontWeight: FontWeight.w800,
@@ -313,7 +313,7 @@ class _MatchesScreenState extends State<MatchesScreen> {
                 children: [
                   const Text(
                     'MATCH TERBUKA TERSEDIA',
-                    style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 20.7, fontWeight: FontWeight.w800),
+                    style: TextStyle(fontFamily: 'Display', fontSize: 20.7, fontWeight: FontWeight.w800),
                   ),
                   Text(
                     '${list.length} match aktif',
@@ -426,10 +426,10 @@ class _MatchCard extends StatelessWidget {
                 ),
                 const SizedBox(width: 6),
                 Text(
-                  'DOUBLES MATCH // DUPR ${match.skillLevel.toUpperCase()}',
+                  'DOUBLES • DUPR ${match.skillLevel.toUpperCase()}',
                   style: TextStyle(
                     fontFamily: 'Display',
-                    fontStyle: FontStyle.italic,
+
                     fontSize: 11,
                     fontWeight: FontWeight.w900,
                     color: APColors.ink,
@@ -449,7 +449,7 @@ class _MatchCard extends StatelessWidget {
                         : '${match.maxPlayers - match.currentPlayers} SLOTS LEFT',
                     style: TextStyle(
                       fontFamily: 'Display',
-                      fontStyle: FontStyle.italic,
+
                       color: isFull ? const Color(0xFF991B1B) : APColors.onLime,
                       fontSize: 9.5,
                       fontWeight: FontWeight.w900,
@@ -563,7 +563,7 @@ c.image, fallbackUrl: c.imageUrl,
                             match.dateString.toUpperCase(),
                             style: TextStyle(
                               fontFamily: 'Display',
-                              fontStyle: FontStyle.italic,
+
                               fontSize: 11.5,
                               fontWeight: FontWeight.w900,
                               color: APColors.ink,
@@ -588,7 +588,7 @@ c.image, fallbackUrl: c.imageUrl,
                             match.time,
                             style: TextStyle(
                               fontFamily: 'Display',
-                              fontStyle: FontStyle.italic,
+
                               fontSize: 11.5,
                               fontWeight: FontWeight.w900,
                               color: APColors.ink,
@@ -602,7 +602,7 @@ c.image, fallbackUrl: c.imageUrl,
                       'HOST: ${match.hostName.toUpperCase()}',
                       style: TextStyle(
                         fontFamily: 'Display',
-                        fontStyle: FontStyle.italic,
+
                         color: AP.slate,
                         fontSize: 10.5,
                         fontWeight: FontWeight.w800,
@@ -624,10 +624,10 @@ c.image, fallbackUrl: c.imageUrl,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          'ENTRY // PLAYER',
+                          'BIAYA PER PEMAIN',
                           style: TextStyle(
                             fontFamily: 'Display',
-                            fontStyle: FontStyle.italic,
+
                             fontSize: 9.5,
                             fontWeight: FontWeight.w800,
                             color: AP.slate,
@@ -642,7 +642,7 @@ c.image, fallbackUrl: c.imageUrl,
                               'Rp${match.pricePerPlayer}k',
                               style: TextStyle(
                                 fontFamily: 'Display',
-                                fontStyle: FontStyle.italic,
+
                                 fontSize: 20,
                                 fontWeight: FontWeight.w900,
                                 color: APColors.blue,
@@ -681,7 +681,7 @@ c.image, fallbackUrl: c.imageUrl,
                                 'SUDAH JOIN',
                                 style: TextStyle(
                                   fontFamily: 'Display',
-                                  fontStyle: FontStyle.italic,
+
                                   fontWeight: FontWeight.w900,
                                   fontSize: 12.5,
                                   letterSpacing: 0.3,
@@ -723,7 +723,7 @@ c.image, fallbackUrl: c.imageUrl,
                                 isFull ? 'SLOT PENUH' : 'GABUNG MATCH →',
                                 style: TextStyle(
                                   fontFamily: 'Display',
-                                  fontStyle: FontStyle.italic,
+
                                   fontWeight: FontWeight.w900,
                                   fontSize: 13,
                                   color: isFull ? AP.slate : APColors.onLime,

@@ -69,7 +69,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
                       children: [
                          Text(
                           'LEADERBOARD',
-                          style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                          style: TextStyle(fontFamily: 'Display', 
                             fontSize: 24.64,
                             fontWeight: FontWeight.w800,
                             color: AP.ink,
@@ -274,7 +274,7 @@ class _LeaderboardScreenState extends State<LeaderboardScreen> {
           const SizedBox(height: 16),
            Text(
             'BELUM ADA TEMAN DI LEADERBOARD',
-            style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+            style: TextStyle(fontFamily: 'Display', 
               fontWeight: FontWeight.w800,
               fontSize: 19.55,
               color: AP.ink,
@@ -437,7 +437,7 @@ class _AddFriendsModalState extends State<_AddFriendsModal> {
             children: [
                Text(
                 'TAMBAH TEMAN PEMAIN',
-                style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                style: TextStyle(fontFamily: 'Display', 
                   fontWeight: FontWeight.w800,
                   fontSize: 20.7,
                   color: AP.ink,
@@ -720,7 +720,7 @@ class _PodiumItem extends StatelessWidget {
           child: Column(
             children: [
               Text('$rank',
-                  style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                  style: TextStyle(fontFamily: 'Display', 
                       color: medal, fontSize: 26.88, fontWeight: FontWeight.w800)),
               const SizedBox(height: 4),
               AnimatedSwitcher(
@@ -766,7 +766,7 @@ class _MyRankCard extends StatelessWidget {
           SizedBox(
             width: 32,
             child: Text('#$rank',
-                style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                style: const TextStyle(fontFamily: 'Display', 
                     color: AP.lime, fontWeight: FontWeight.w800, fontSize: 18.4)),
           ),
           const SizedBox(width: 6),
@@ -784,7 +784,7 @@ class _MyRankCard extends StatelessWidget {
                 Row(
                   children: [
                     const Text('KAMU',
-                        style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                        style: TextStyle(fontFamily: 'Display', 
                             color: Colors.white,
                             fontWeight: FontWeight.w800,
                             fontSize: 18.4)),
@@ -820,7 +820,7 @@ class _MyRankCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text('${player.points}',
-                  style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                  style: const TextStyle(fontFamily: 'Display', 
                       color: AP.lime,
                       fontWeight: FontWeight.w800,
                       fontSize: 20.7)),

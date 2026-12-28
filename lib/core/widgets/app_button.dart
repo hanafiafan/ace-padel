@@ -121,7 +121,7 @@ class _AppButtonState extends State<AppButton> {
                         style: TextStyle(
                           color: fg,
                           fontFamily: 'Display',
-                          fontStyle: FontStyle.italic,
+
                           fontSize: 18,
                           fontWeight: FontWeight.w800,
                           letterSpacing: 0.6,

@@ -52,7 +52,7 @@ class _BookingsScreenState extends State<BookingsScreen>
               children: [
                 const Text(
                   'BOOKING SAYA',
-                  style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 24.64, fontWeight: FontWeight.w800),
+                  style: TextStyle(fontFamily: 'Display', fontSize: 24.64, fontWeight: FontWeight.w800),
                 ).reveal(),
                 const SizedBox(height: 14),
 
@@ -76,7 +76,7 @@ class _BookingsScreenState extends State<BookingsScreen>
                     unselectedLabelColor: AP.slate,
                     labelStyle: const TextStyle(
                       fontFamily: 'Display',
-                      fontStyle: FontStyle.italic,
+
                       fontWeight: FontWeight.w900,
                       fontSize: 13,
                       letterSpacing: 0.3,
@@ -197,7 +197,7 @@ class _BookingCard extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         title: const Text(
           'BATALKAN RESERVASI?',
-          style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontWeight: FontWeight.w800, fontSize: 20.7),
+          style: TextStyle(fontFamily: 'Display', fontWeight: FontWeight.w800, fontSize: 20.7),
         ),
         content: Text(
           'Apakah Anda yakin ingin membatalkan jadwal bermain di ${booking.court.name} pada ${DateFormat('d MMM yyyy').format(booking.date)} pukul ${booking.slot} WIB?\n\nSlot jam ini akan segera dibuka kembali untuk pemain lain.',
@@ -334,7 +334,7 @@ c.image, fallbackUrl: c.imageUrl,
                     children: [
                       Text(
                         c.name,
-                        style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                        style: const TextStyle(fontFamily: 'Display', 
                             fontSize: 18.4, fontWeight: FontWeight.w800),
                       ),
                       const SizedBox(height: 2),
@@ -465,7 +465,7 @@ Future<void> showPendingPaymentDialog(BuildContext context, Booking b) async {
       backgroundColor: AP.surface,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       title: Text(b.paymentMethod,
-          style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontWeight: FontWeight.w800, fontSize: 20.7)),
+          style: const TextStyle(fontFamily: 'Display', fontWeight: FontWeight.w800, fontSize: 20.7)),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,

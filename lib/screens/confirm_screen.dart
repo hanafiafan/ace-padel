@@ -201,7 +201,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
             const SizedBox(height: 18),
             const Text(
               'GUNAKAN VOUCHER PROMO',
-              style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 20.7, fontWeight: FontWeight.w800),
+              style: TextStyle(fontFamily: 'Display', fontSize: 20.7, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 14),
 
@@ -381,7 +381,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
             const SizedBox(height: 18),
             const Text(
               'PILIH METODE PEMBAYARAN',
-              style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 20.7, fontWeight: FontWeight.w800),
+              style: TextStyle(fontFamily: 'Display', fontSize: 20.7, fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 14),
             ..._paymentOptions.map((opt) {
@@ -510,7 +510,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
             const SizedBox(height: 4),
             Text(
               'Rp${b.finalPrice}.000',
-              style:  TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+              style:  TextStyle(fontFamily: 'Display', 
                 fontSize: 29.12,
                 fontWeight: FontWeight.w800,
                 color: AP.blue,
@@ -686,7 +686,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                   children: [
                     Text(
                       bankName,
-                      style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 18.4, fontWeight: FontWeight.w800),
+                      style: const TextStyle(fontFamily: 'Display', fontSize: 18.4, fontWeight: FontWeight.w800),
                     ),
                      Text(
                       'Transfer instan otomatis terverifikasi',
@@ -767,7 +767,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                           style: TextStyle(color: AP.slate, fontSize: 12)),
                       Text(
                         'Rp${b.finalPrice}.000',
-                        style:  TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                        style:  TextStyle(fontFamily: 'Display', 
                           fontSize: 18.4,
                           fontWeight: FontWeight.w800,
                           color: AP.ink,
@@ -847,7 +847,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
               _done ? 'Booking Berhasil' : 'Konfirmasi Reservasi',
               style: TextStyle(
                 fontFamily: 'Display',
-                fontStyle: FontStyle.italic,
+
                 fontWeight: FontWeight.w900,
                 fontSize: 22,
                 color: AP.ink,
@@ -892,7 +892,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(c.name,
-                              style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                              style: const TextStyle(fontFamily: 'Display', 
                                   color: Colors.white,
                                   fontSize: 20.7,
                                   fontWeight: FontWeight.w800)),
@@ -1046,7 +1046,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                     'PRO RENTAL GEAR',
                                     style: TextStyle(
                                       fontFamily: 'Display',
-                                      fontStyle: FontStyle.italic,
+
                                       fontWeight: FontWeight.w900,
                                       fontSize: 16,
                                       color: APColors.ink,
@@ -1064,7 +1064,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                       'ASLI 100%',
                                       style: TextStyle(
                                         fontFamily: 'Display',
-                                        fontStyle: FontStyle.italic,
+
                                         color: APColors.onLime,
                                         fontSize: 9,
                                         fontWeight: FontWeight.w900,
@@ -1114,7 +1114,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                   cat['label']!,
                                   style: TextStyle(
                                     fontFamily: 'Display',
-                                    fontStyle: FontStyle.italic,
+
                                     color: isSel ? Colors.white : AP.ink,
                                     fontSize: 11,
                                     fontWeight: FontWeight.w900,
@@ -1222,7 +1222,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                           item.brand.toUpperCase(),
                                           style: const TextStyle(
                                             fontFamily: 'Display',
-                                            fontStyle: FontStyle.italic,
+
                                             color: Colors.white,
                                             fontSize: 9,
                                             fontWeight: FontWeight.w900,
@@ -1237,7 +1237,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                             item.specTag,
                                             style: TextStyle(
                                               fontFamily: 'Display',
-                                              fontStyle: FontStyle.italic,
+
                                               fontSize: 9.5,
                                               fontWeight: FontWeight.w800,
                                               color: AP.slate,
@@ -1254,13 +1254,13 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                     item.name,
                                     style: TextStyle(
                                       fontFamily: 'Display',
-                                      fontStyle: FontStyle.italic,
+
                                       fontWeight: FontWeight.w900,
                                       fontSize: 14.5,
                                       color: APColors.ink,
                                       letterSpacing: 0.2,
                                     ),
-                                    maxLines: 1,
+                                    maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                   const SizedBox(height: 2),
@@ -1279,7 +1279,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                     '+Rp${item.price}.000',
                                     style: TextStyle(
                                       fontFamily: 'Display',
-                                      fontStyle: FontStyle.italic,
+
                                       color: APColors.blue,
                                       fontWeight: FontWeight.w900,
                                       fontSize: 13,
@@ -1307,6 +1307,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                   child: Container(
                                     width: 28,
                                     height: 28,
+                                    margin: const EdgeInsets.all(10),
                                     decoration: ShapeDecoration(
                                       color: count > 0 ? AP.surface : Colors.transparent,
                                       shape: ChamferBorder(
@@ -1326,12 +1327,12 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                   ),
                                 ),
                                 Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                                  padding: EdgeInsets.zero,
                                   child: Text(
                                     '$count',
                                     style: TextStyle(
                                       fontFamily: 'Display',
-                                      fontStyle: FontStyle.italic,
+
                                       fontWeight: FontWeight.w900,
                                       fontSize: 15,
                                       color: count > 0 ? AP.ink : AP.slate,
@@ -1349,6 +1350,7 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
                                   child: Container(
                                     width: 28,
                                     height: 28,
+                                    margin: const EdgeInsets.all(10),
                                     decoration: ShapeDecoration(
                                       color: APColors.blue,
                                       shape: const ChamferBorder(br: 6, tl: 4),
@@ -1403,29 +1405,33 @@ class _ConfirmScreenState extends State<ConfirmScreen> {
     return APList(
       padding: const EdgeInsets.fromLTRB(20, 24, 20, 36),
       children: [
-        Center(
-          child: Container(
-            width: 88,
-            height: 88,
-            decoration: BoxDecoration(
-              color: AP.lime,
-              shape: BoxShape.circle,
-              boxShadow: [
-                BoxShadow(
-                  color: AP.lime.withValues(alpha: 0.35),
-                  blurRadius: 20,
-                  offset: const Offset(0, 6),
-                ),
-              ],
+        Stack(
+          clipBehavior: Clip.none,
+          alignment: Alignment.bottomCenter,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(14),
+              child: const AspectRatio(
+                aspectRatio: 16 / 9,
+                child: APPhoto(asset: 'assets/images/foto_sukses.jpg', scrim: 0),
+              ),
             ),
-            child:  const Icon(LucideIcons.check, color: AP.onLime, size: 48),
-          ),
+            const Positioned(
+              bottom: -28,
+              child: CircleAvatar(
+                radius: 28,
+                backgroundColor: AP.lime,
+                child: Icon(LucideIcons.check, color: AP.onLime, size: 30),
+              ),
+            ),
+          ],
         ),
+        const SizedBox(height: 24),
         const SizedBox(height: 18),
         const Text(
           'BOOKING BERHASIL!',
           textAlign: TextAlign.center,
-          style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+          style: TextStyle(fontFamily: 'Display', 
             fontSize: 26.88,
             fontWeight: FontWeight.w800,
             letterSpacing: -0.4,
@@ -1481,7 +1487,7 @@ c.image, fallbackUrl: c.imageUrl,
                       children: [
                         Text(
                           c.name,
-                          style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                          style: const TextStyle(fontFamily: 'Display', 
                             fontSize: 18.4,
                             fontWeight: FontWeight.w800,
                           ),
@@ -1527,7 +1533,7 @@ c.image, fallbackUrl: c.imageUrl,
                   ),
                   Text(
                     'Rp${b?.finalPrice ?? _finalTotal}k',
-                    style:  TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                    style:  TextStyle(fontFamily: 'Display', 
                       fontSize: 22.4,
                       fontWeight: FontWeight.w800,
                       color: AP.blue,
@@ -1658,7 +1664,7 @@ c.image, fallbackUrl: c.imageUrl,
             Text(value,
                 style: TextStyle(
                     fontFamily: 'Display',
-                    fontStyle: FontStyle.italic,
+
                     color: valueColor ?? (bold ? AP.blue : AP.ink),
                     fontWeight: bold ? FontWeight.w900 : FontWeight.w700,
                     fontSize: bold ? 20 : 14)),
@@ -1710,7 +1716,7 @@ c.image, fallbackUrl: c.imageUrl,
                   label.toUpperCase(),
                   style: const TextStyle(
                     fontFamily: 'Display',
-                    fontStyle: FontStyle.italic,
+
                     fontSize: 15.5,
                     fontWeight: FontWeight.w900,
                     letterSpacing: 0.4,

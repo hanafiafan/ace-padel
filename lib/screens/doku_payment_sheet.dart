@@ -182,11 +182,11 @@ class _DokuPaymentSheetState extends State<DokuPaymentSheet> {
 
   List<Widget> _waiting() => [
         Text(_b.paymentMethod,
-            style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 18.4, fontWeight: FontWeight.w800)),
+            style: const TextStyle(fontFamily: 'Display', fontSize: 18.4, fontWeight: FontWeight.w800)),
         const SizedBox(height: 4),
         Text('Total tagihan', style: TextStyle(color: AP.slate, fontSize: 12)),
         Text('Rp${_b.finalPrice}.000',
-            style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 26, fontWeight: FontWeight.w800, color: AP.ink)),
+            style: TextStyle(fontFamily: 'Display', fontSize: 26, fontWeight: FontWeight.w800, color: AP.ink)),
         const SizedBox(height: 12),
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
@@ -238,7 +238,7 @@ class _DokuPaymentSheetState extends State<DokuPaymentSheet> {
       Icon(expired ? LucideIcons.clockAlert : LucideIcons.circleAlert, size: 40, color: AP.slate),
       const SizedBox(height: 12),
       Text(expired ? 'Waktu pembayaran habis' : 'Pembayaran belum bisa dimulai',
-          style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 18.4, fontWeight: FontWeight.w800)),
+          style: const TextStyle(fontFamily: 'Display', fontSize: 18.4, fontWeight: FontWeight.w800)),
       const SizedBox(height: 8),
       Text(
         expired

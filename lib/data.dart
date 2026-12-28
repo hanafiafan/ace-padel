@@ -1801,7 +1801,7 @@ const equipmentAddOns = <EquipmentAddOn>[
     icon: kRacketIcon,
     category: 'racket',
     image: 'assets/images/racket_bullpadel_vertex.webp',
-    specTag: 'DIAMOND // MAXIMUM POWER',
+    specTag: 'DIAMOND • MAXIMUM POWER',
     accentColor: Color(0xFFEF4444),
   ),
   EquipmentAddOn(
@@ -1814,7 +1814,7 @@ const equipmentAddOns = <EquipmentAddOn>[
     icon: kRacketIcon,
     category: 'racket',
     image: 'assets/images/racket_babolat_viper.webp',
-    specTag: 'EXPLOSIVE POWER // 12K',
+    specTag: 'EXPLOSIVE POWER • 12K',
     accentColor: Color(0xFFF59E0B),
   ),
   EquipmentAddOn(
@@ -1827,7 +1827,7 @@ const equipmentAddOns = <EquipmentAddOn>[
     icon: kRacketIcon,
     category: 'racket',
     image: 'assets/images/racket_adidas_metalbone.webp',
-    specTag: 'CUSTOM BALANCE // PRO LINE',
+    specTag: 'CUSTOM BALANCE • PRO LINE',
     accentColor: Color(0xFFD4FF00),
   ),
   EquipmentAddOn(
@@ -1840,7 +1840,7 @@ const equipmentAddOns = <EquipmentAddOn>[
     icon: kRacketIcon,
     category: 'racket',
     image: 'assets/images/racket_wilson_bela.webp',
-    specTag: 'LEGEND CONTROL // CARBON',
+    specTag: 'LEGEND CONTROL • CARBON',
     accentColor: Color(0xFFDC2626),
   ),
   EquipmentAddOn(
@@ -1853,7 +1853,7 @@ const equipmentAddOns = <EquipmentAddOn>[
     icon: kRacketIcon,
     category: 'racket',
     image: 'assets/images/racket_head_extreme.webp',
-    specTag: 'AUXETIC 2.0 // HIGH SPIN',
+    specTag: 'AUXETIC 2.0 • HIGH SPIN',
     accentColor: Color(0xFF10B981),
   ),
   EquipmentAddOn(
@@ -1866,7 +1866,7 @@ const equipmentAddOns = <EquipmentAddOn>[
     icon: kRacketIcon,
     category: 'racket',
     image: 'assets/images/racket_nox_at10.webp',
-    specTag: 'TEARDROP // SURGICAL PRECISION',
+    specTag: 'TEARDROP • SURGICAL PRECISION',
     accentColor: Color(0xFF6366F1),
   ),
 
@@ -1881,7 +1881,7 @@ const equipmentAddOns = <EquipmentAddOn>[
     icon: kBallIcon,
     category: 'balls',
     image: 'assets/images/balls_head_pro.webp',
-    specTag: 'FIP OFFICIAL // SPEED+',
+    specTag: 'FIP OFFICIAL • SPEED+',
     accentColor: Color(0xFF3B82F6),
   ),
   EquipmentAddOn(
@@ -1894,7 +1894,7 @@ const equipmentAddOns = <EquipmentAddOn>[
     icon: kBallIcon,
     category: 'balls',
     image: 'assets/images/balls_bullpadel_next.webp',
-    specTag: 'FAST REBOUND // TOUR',
+    specTag: 'FAST REBOUND • TOUR',
     accentColor: Color(0xFFEF4444),
   ),
   EquipmentAddOn(
@@ -1907,7 +1907,7 @@ const equipmentAddOns = <EquipmentAddOn>[
     icon: kBallIcon,
     category: 'balls',
     image: 'assets/images/balls_wilson_x3.webp',
-    specTag: 'DURA-WEAVE // MAXIMUM DURABILITY',
+    specTag: 'DURA-WEAVE • MAXIMUM DURABILITY',
     accentColor: Color(0xFFDC2626),
   ),
 

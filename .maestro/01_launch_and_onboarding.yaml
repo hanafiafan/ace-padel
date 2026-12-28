@@ -6,5 +6,5 @@ appId: dev.hellens.ace_padel
 - assertVisible: "PADEL"
 - assertVisible: "Lihat-lihat dulu sebagai Tamu"
 - tapOn: "Lihat-lihat dulu sebagai Tamu"
-- assertVisible: ".*Padel Action Now.*"
-- assertVisible: ".*PESAN LAPANGAN.*"
+- assertVisible: ".*SIAP MAIN.*"
+- assertVisible: ".*Pesan lapangan.*"

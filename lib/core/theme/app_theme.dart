@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart' show SystemUiOverlayStyle;
 import 'package:google_fonts/google_fonts.dart';
 
 /// Mode tema global; di-set oleh MaterialApp.builder tiap build.
@@ -126,6 +127,8 @@ ThemeData buildAceTheme([Brightness brightness = Brightness.light]) {
       backgroundColor: Colors.transparent,
       elevation: 0,
       scrolledUnderElevation: 0,
+      // latar transparan dianggap gelap oleh Flutter; tentukan ikon status bar sendiri.
+      systemOverlayStyle: APTheme.isDark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
       iconTheme: IconThemeData(color: APColors.ink),
       titleTextStyle: TextStyle(
         color: APColors.ink,

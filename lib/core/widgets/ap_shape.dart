@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Bentuk "sport" ala web: sudut kecil + potongan serong (chamfer) di pojok.
-/// [br] = potongan kanan-bawah, [tl] = potongan kiri-atas (dalam logical px).
+/// Bentuk kartu/tombol standar aplikasi (sudut membulat).
 class ChamferBorder extends OutlinedBorder {
   final double br;
   final double tl;
@@ -10,17 +9,9 @@ class ChamferBorder extends OutlinedBorder {
   @override
   EdgeInsetsGeometry get dimensions => EdgeInsets.all(side.width);
 
-  Path _path(Rect r) {
-    final p = Path()
-      ..moveTo(r.left + tl, r.top)
-      ..lineTo(r.right, r.top)
-      ..lineTo(r.right, r.bottom - br)
-      ..lineTo(r.right - br, r.bottom)
-      ..lineTo(r.left, r.bottom)
-      ..lineTo(r.left, r.top + tl)
-      ..close();
-    return p;
-  }
+  // shortcut: nama "Chamfer" dipertahankan agar pemanggil tidak berubah; kini sudut membulat biasa.
+  Path _path(Rect r) =>
+      Path()..addRRect(RRect.fromRectAndRadius(r, const Radius.circular(12)));
 
   @override
   Path getInnerPath(Rect rect, {TextDirection? textDirection}) => _path(rect.deflate(side.width));

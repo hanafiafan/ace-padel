@@ -1,7 +1,6 @@
 import '../core/widgets/ap_shape.dart';
 import '../core/widgets/app_skeleton.dart';
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../core/widgets/ap_decor.dart';
 import '../core/utils/haptics.dart';
@@ -27,7 +26,6 @@ class _CourtsScreenState extends State<CourtsScreen> {
   final _controller = TextEditingController();
   String _query = '';
   bool _isGridView = false;
-  int _selectedDayIndex = 0;
 
   void _showVenueMapModal() {
     APHaptics.medium();
@@ -73,7 +71,7 @@ class _CourtsScreenState extends State<CourtsScreen> {
                       'PETA CLUSTER VENUE',
                       style: TextStyle(
                         fontFamily: 'Display',
-                        fontStyle: FontStyle.italic,
+
                         fontSize: 18,
                         fontWeight: FontWeight.w900,
                       ),
@@ -88,27 +86,13 @@ class _CourtsScreenState extends State<CourtsScreen> {
             ),
             const SizedBox(height: 16),
             ...[
-              {
-                'cluster': 'JAKARTA SELATAN (6 ARENA)',
-                'area': 'Setiabudi • Kemang • Senayan',
-                'courts': 'Center Glass, Signature Pink, Menteng Pro',
-                'city': 'Jakarta',
-                'color': APColors.blue,
-              },
-              {
-                'cluster': 'BALI COASTAL (4 ARENA)',
-                'area': 'Canggu • Seminyak • Badung',
-                'courts': 'Beachfront Sunset, Tropical Oasis, Uluwatu Cliff',
-                'city': 'Badung',
-                'color': APColors.lime,
-              },
-              {
-                'cluster': 'TANGERANG & BSD (6 ARENA)',
-                'area': 'BSD City • Gading Serpong • Alam Sutera',
-                'courts': 'Grand Arena Hall, Verde Championship',
-                'city': 'Tangerang',
-                'color': const Color(0xFF10B981),
-              },
+              for (final city in {for (final c in courts) c.city})
+                {
+                  'cluster': '${city.toUpperCase()} (${courts.where((c) => c.city == city).length} ARENA)',
+                  'courts': courts.where((c) => c.city == city).map((c) => c.name).join(', '),
+                  'city': city,
+                  'color': APColors.blue,
+                },
             ].map((c) => Container(
                   margin: const EdgeInsets.only(bottom: 10),
                   padding: const EdgeInsets.all(12),
@@ -135,7 +119,7 @@ class _CourtsScreenState extends State<CourtsScreen> {
                               c['cluster'] as String,
                               style: const TextStyle(
                                 fontFamily: 'Display',
-                                fontStyle: FontStyle.italic,
+
                                 fontWeight: FontWeight.w900,
                                 fontSize: 13,
                               ),
@@ -289,7 +273,7 @@ class _CourtsScreenState extends State<CourtsScreen> {
                 children: [
                   const Text(
                     'FILTER & URUTKAN',
-                    style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 20.7, fontWeight: FontWeight.w800),
+                    style: TextStyle(fontFamily: 'Display', fontSize: 20.7, fontWeight: FontWeight.w800),
                   ),
                   TextButton(
                     onPressed: () {
@@ -415,7 +399,7 @@ class _CourtsScreenState extends State<CourtsScreen> {
                   const Expanded(
                     child: Text(
                       'CARI LAPANGAN',
-                      style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 22, fontWeight: FontWeight.w800),
+                      style: TextStyle(fontFamily: 'Display', fontSize: 22, fontWeight: FontWeight.w800),
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                     ),
@@ -441,7 +425,7 @@ class _CourtsScreenState extends State<CourtsScreen> {
                                 'PETA',
                                 style: TextStyle(
                                   fontFamily: 'Display',
-                                  fontStyle: FontStyle.italic,
+
                                   color: Colors.white,
                                   fontSize: 11,
                                   fontWeight: FontWeight.w900,
@@ -545,67 +529,6 @@ class _CourtsScreenState extends State<CourtsScreen> {
               ),
             ),
             const SizedBox(height: 12),
-            // Weekly Day Strip (Inspired by Reference 2 Screen 2)
-            SizedBox(
-              height: 48,
-              child: ListView.separated(
-                scrollDirection: Axis.horizontal,
-                itemCount: 7,
-                separatorBuilder: (_, __) => const SizedBox(width: 8),
-                itemBuilder: (_, i) {
-                  final day = DateTime.now().add(Duration(days: i));
-                  final isSel = _selectedDayIndex == i;
-                  return GestureDetector(
-                    onTap: () {
-                      APHaptics.light();
-                      setState(() => _selectedDayIndex = i);
-                    },
-                    child: Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                      decoration: ShapeDecoration(
-                        color: isSel ? APColors.lime : AP.surface,
-                        shape: const ChamferBorder(br: 8, tl: 4),
-                        shadows: isSel
-                            ? [
-                                BoxShadow(
-                                  color: APColors.lime.withValues(alpha: 0.35),
-                                  blurRadius: 8,
-                                  offset: const Offset(0, 2),
-                                ),
-                              ]
-                            : null,
-                      ),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            DateFormat('EEE').format(day).toUpperCase(),
-                            style: TextStyle(
-                              fontFamily: 'Display',
-                              fontStyle: FontStyle.italic,
-                              fontSize: 9.5,
-                              fontWeight: FontWeight.w800,
-                              color: isSel ? APColors.onLime : AP.slate,
-                            ),
-                          ),
-                          Text(
-                            '${day.day}',
-                            style: TextStyle(
-                              fontFamily: 'Display',
-                              fontStyle: FontStyle.italic,
-                              fontSize: 13,
-                              fontWeight: FontWeight.w900,
-                              color: isSel ? APColors.onLime : AP.ink,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  );
-                },
-              ),
-            ),
-            const SizedBox(height: 12),
             // Indoor/Outdoor Row
             Row(
               children: [
@@ -692,7 +615,7 @@ class _CourtsScreenState extends State<CourtsScreen> {
              Icon(LucideIcons.mapPin, size: 56, color: AP.slate),
             const SizedBox(height: 12),
             const Text('TIDAK ADA LAPANGAN',
-                style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontWeight: FontWeight.w800, fontSize: 18.4)),
+                style: TextStyle(fontFamily: 'Display', fontWeight: FontWeight.w800, fontSize: 18.4)),
             const SizedBox(height: 4),
              Text('Coba kota atau kriteria filter lain.',
                 style: TextStyle(color: AP.slate)),
@@ -819,7 +742,7 @@ class _CityPickerState extends State<_CityPicker> {
           ),
           const SizedBox(height: 16),
           const Text('PILIH KOTA / WILAYAH',
-              style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 20.7, fontWeight: FontWeight.w800)),
+              style: TextStyle(fontFamily: 'Display', fontSize: 20.7, fontWeight: FontWeight.w800)),
           const SizedBox(height: 12),
           TextField(
             controller: _controller,

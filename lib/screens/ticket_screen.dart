@@ -61,7 +61,7 @@ class TicketScreen extends StatelessWidget {
                     children: [
                       const Text(
                         'SIMPAN KE KALENDER',
-                        style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                        style: TextStyle(fontFamily: 'Display', 
                             fontSize: 20.7, fontWeight: FontWeight.w800),
                       ),
                       Text(
@@ -178,7 +178,7 @@ class TicketScreen extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(c.name,
-                            style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 19.55, fontWeight: FontWeight.w800)),
+                            style: const TextStyle(fontFamily: 'Display', fontSize: 19.55, fontWeight: FontWeight.w800)),
                         Text('${c.venue} • ${c.area}', style: TextStyle(color: AP.slate, fontSize: 12)),
                       ],
                     ),
@@ -361,7 +361,7 @@ class TicketScreen extends StatelessWidget {
                       const SizedBox(height: 16),
                       Text(
                         c.name,
-                        style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                        style: const TextStyle(fontFamily: 'Display', 
                           color: Colors.white,
                           fontSize: 24.64,
                           fontWeight: FontWeight.w800,
@@ -638,10 +638,10 @@ class TicketScreen extends StatelessWidget {
               },
               icon: const Icon(LucideIcons.sparkles, size: 18, color: APColors.onLime),
               label: const Text(
-                'BUAT MATCH RECAP STORY (STRAVA-STYLE)',
+                'BUAT MATCH RECAP STORY',
                 style: TextStyle(
                   fontFamily: 'Display',
-                  fontStyle: FontStyle.italic,
+
                   fontWeight: FontWeight.w900,
                   fontSize: 12.5,
                   letterSpacing: 0.4,

@@ -1,5 +1,4 @@
 import 'ap_shape.dart';
-import 'ap_decor.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
@@ -188,15 +187,13 @@ class _APBannerCarouselState extends State<APBannerCarousel> {
 }
 
 class APQuickAction {
-  final Widget icon;
+  final String image;
   final String label;
   final VoidCallback onTap;
-  final String? tag;
-  final Color? color;
-  const APQuickAction(this.icon, this.label, this.onTap, {this.tag, this.color});
+  const APQuickAction(this.image, this.label, this.onTap);
 }
 
-/// Four equal actions — sporty chamfered cards with dynamic accents and micro tags.
+/// Four equal actions, each a 3D icon on its own navy backdrop.
 class APQuickActions extends StatelessWidget {
   final List<APQuickAction> actions;
   const APQuickActions({super.key, required this.actions});
@@ -207,121 +204,32 @@ class APQuickActions extends StatelessWidget {
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: GestureDetector(
-                behavior: HitTestBehavior.opaque,
-                onTap: () {
-                  APHaptics.light();
-                  a.onTap();
-                },
-                child: Container(
-                  padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 4),
-                  decoration: ShapeDecoration(
-                    color: const Color(0xFF070B1F),
-                    shape: ChamferBorder(
-                      br: 16,
-                      tl: 6,
-                      side: BorderSide(
-                        color: (a.color ?? APColors.blue).withValues(alpha: 0.5),
-                        width: 1.3,
-                      ),
-                    ),
-                    shadows: [
-                      BoxShadow(
-                        color: Colors.black.withValues(alpha: 0.25),
-                        blurRadius: 10,
-                        offset: const Offset(0, 3),
-                      ),
-                    ],
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Stack(
-                        clipBehavior: Clip.none,
-                        alignment: Alignment.center,
-                        children: [
-                          Container(
-                            width: 52,
-                            height: 52,
-                            decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                begin: Alignment.topLeft,
-                                end: Alignment.bottomRight,
-                                colors: [
-                                  (a.color ?? APColors.blue).withValues(alpha: 0.22),
-                                  (a.color ?? APColors.blue).withValues(alpha: 0.08),
-                                ],
-                              ),
-                              borderRadius: BorderRadius.circular(16),
-                              border: Border.all(
-                                color: (a.color ?? APColors.blue).withValues(alpha: 0.45),
-                                width: 1.4,
-                              ),
-                              boxShadow: [
-                                BoxShadow(
-                                  color: (a.color ?? APColors.blue).withValues(alpha: 0.25),
-                                  blurRadius: 10,
-                                  offset: const Offset(0, 3),
-                                ),
-                              ],
-                            ),
-                            child: IconTheme(
-                              data: IconThemeData(
-                                color: a.color ?? APColors.blue,
-                                size: 24,
-                              ),
-                              child: Center(child: a.icon),
-                            ),
+              child: Semantics(
+                button: true,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {
+                    APHaptics.light();
+                    a.onTap();
+                  },
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(14),
+                    child: ColoredBox(
+                      // Matches the backdrop baked into the icon renders.
+                      color: const Color(0xFF0D112F),
+                      child: Column(mainAxisSize: MainAxisSize.min, children: [
+                        AspectRatio(aspectRatio: 1, child: Image.asset(a.image, cacheWidth: 256)),
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
+                          child: Text(
+                            a.label,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700),
                           ),
-                          if (a.tag != null)
-                            Positioned(
-                              top: -7,
-                              right: -9,
-                              child: Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                                decoration: ShapeDecoration(
-                                  color: a.color ?? APColors.blue,
-                                  shape: const ChamferBorder(br: 5, tl: 3),
-                                  shadows: [
-                                    BoxShadow(
-                                      color: (a.color ?? APColors.blue).withValues(alpha: 0.5),
-                                      blurRadius: 6,
-                                      offset: const Offset(0, 2),
-                                    ),
-                                  ],
-                                ),
-                                child: Text(
-                                  a.tag!,
-                                  style: TextStyle(
-                                    fontFamily: _kDisplay,
-                                    fontStyle: FontStyle.italic,
-                                    color: (a.color ?? APColors.blue) == APColors.lime
-                                        ? APColors.onLime
-                                        : Colors.white,
-                                    fontSize: 9,
-                                    fontWeight: FontWeight.w900,
-                                    letterSpacing: 0.5,
-                                  ),
-                                ),
-                              ),
-                            ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        '${a.label.toUpperCase()} →',
-                        style: const TextStyle(
-                          fontFamily: _kDisplay,
-                          fontStyle: FontStyle.italic,
-                          fontSize: 12,
-                          fontWeight: FontWeight.w900,
-                          color: Colors.white,
-                          letterSpacing: 0.3,
                         ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ],
+                      ]),
+                    ),
                   ),
                 ),
               ),
@@ -344,19 +252,11 @@ class APPhotoHero extends StatelessWidget {
         child: SizedBox(
           height: 220,
           child: APPhoto(
-            asset: 'assets/images/banner.jpg',
-            alignment: const Alignment(0, .2),
+            asset: 'assets/images/foto_hero.jpg',
+            alignment: const Alignment(.3, -.3),
             scrim: .82,
             child: Stack(
               children: [
-                Positioned.fill(
-                  child: Opacity(
-                    opacity: 0.08,
-                    child: CustomPaint(
-                      painter: CourtLinesPainter(color: Colors.white, stroke: 2),
-                    ),
-                  ),
-                ),
                 Padding(
                   padding: const EdgeInsets.all(20),
                   child: Column(
@@ -365,51 +265,11 @@ class APPhotoHero extends StatelessWidget {
                     children: [
                       Row(
                         children: [
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 4),
-                            decoration: BoxDecoration(
-                              color: Colors.black.withValues(alpha: 0.55),
-                              borderRadius: BorderRadius.circular(20),
-                              border: Border.all(
-                                color: Colors.white.withValues(alpha: 0.2),
-                                width: 0.8,
-                              ),
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Container(
-                                  width: 6,
-                                  height: 6,
-                                  decoration: const BoxDecoration(
-                                    color: APColors.lime,
-                                    shape: BoxShape.circle,
-                                    boxShadow: [
-                                      BoxShadow(color: APColors.lime, blurRadius: 6),
-                                    ],
-                                  ),
-                                ),
-                                const SizedBox(width: 6),
-                                const Text(
-                                  'RADAR ARENA • LIVE',
-                                  style: TextStyle(
-                                    fontFamily: _kDisplay,
-                                    fontStyle: FontStyle.italic,
-                                    color: Colors.white,
-                                    fontSize: 10.5,
-                                    fontWeight: FontWeight.w800,
-                                    letterSpacing: 1.1,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          const Spacer(),
                           Text(
                             'HALO, ${name.toUpperCase()}',
                             style: TextStyle(
                               fontFamily: _kDisplay,
-                              fontStyle: FontStyle.italic,
+
                               color: Colors.white.withValues(alpha: .85),
                               fontSize: 12,
                               fontWeight: FontWeight.w800,
@@ -423,7 +283,7 @@ class APPhotoHero extends StatelessWidget {
                         'SIAP MAIN\nHARI INI?',
                         style: TextStyle(
                           fontFamily: _kDisplay,
-                          fontStyle: FontStyle.italic,
+
                           color: Colors.white,
                           fontSize: 40,
                           fontWeight: FontWeight.w900,
@@ -479,7 +339,7 @@ class APPhotoHero extends StatelessWidget {
                                     cta.toUpperCase(),
                                     style: const TextStyle(
                                       fontFamily: _kDisplay,
-                                      fontStyle: FontStyle.italic,
+
                                       color: APColors.onLime,
                                       fontWeight: FontWeight.w900,
                                       fontSize: 13,

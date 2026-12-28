@@ -56,7 +56,7 @@ void showAchievementDetailModal(BuildContext context, Achievement a) {
           const SizedBox(height: 16),
           Text(
             a.title,
-            style:  TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+            style:  TextStyle(fontFamily: 'Display', 
               fontSize: 22.4,
               fontWeight: FontWeight.w800,
               color: AP.ink,
@@ -244,7 +244,7 @@ class AchievementsScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('$unlocked dari ${achievements.length} terbuka',
-                          style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                          style: const TextStyle(fontFamily: 'Display', 
                               color: Colors.white,
                               fontSize: 20.7,
                               fontWeight: FontWeight.w800)),

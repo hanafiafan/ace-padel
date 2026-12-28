@@ -67,7 +67,7 @@ class ProfileScreen extends StatelessWidget {
               const SizedBox(height: 18),
               const Text(
                 'UBAH DATA PROFIL',
-                style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 20.7, fontWeight: FontWeight.w800),
+                style: TextStyle(fontFamily: 'Display', fontSize: 20.7, fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 16),
               TextField(
@@ -173,7 +173,7 @@ class ProfileScreen extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         title: const Text(
           'KELUAR DARI AKUN?',
-          style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontWeight: FontWeight.w800, fontSize: 20.7),
+          style: TextStyle(fontFamily: 'Display', fontWeight: FontWeight.w800, fontSize: 20.7),
         ),
         content:  Text(
           'Apakah Anda yakin ingin keluar dari sesi aplikasi Ace Padel?',
@@ -217,7 +217,7 @@ class ProfileScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
         children: [
           const Text('PROFIL SAYA',
-              style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 24.64, fontWeight: FontWeight.w800)).reveal(),
+              style: TextStyle(fontFamily: 'Display', fontSize: 24.64, fontWeight: FontWeight.w800)).reveal(),
           const SizedBox(height: 16),
 
           // User Card
@@ -248,7 +248,7 @@ class ProfileScreen extends StatelessWidget {
                         children: [
                           Text(
                             user.name,
-                            style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                            style: const TextStyle(fontFamily: 'Display', 
                               color: Colors.white,
                               fontSize: 22.4,
                               fontWeight: FontWeight.w800,
@@ -328,7 +328,7 @@ class ProfileScreen extends StatelessWidget {
                           'YOUR MOMENTUM',
                           style: TextStyle(
                             fontFamily: 'Display',
-                            fontStyle: FontStyle.italic,
+
                             fontSize: 16,
                             fontWeight: FontWeight.w900,
                             color: Colors.white,
@@ -350,7 +350,7 @@ class ProfileScreen extends StatelessWidget {
                         '${_playedDays().length}',
                         style: const TextStyle(
                           fontFamily: 'Display',
-                          fontStyle: FontStyle.italic,
+
                           fontSize: 38,
                           fontWeight: FontWeight.w900,
                           color: APColors.lime,
@@ -361,10 +361,10 @@ class ProfileScreen extends StatelessWidget {
                     const SizedBox(width: 8),
                     Expanded(
                       child: Text(
-                        'HARI MAIN // 28 HARI TERAKHIR',
+                        'HARI MAIN • 28 HARI TERAKHIR',
                         style: TextStyle(
                           fontFamily: 'Display',
-                          fontStyle: FontStyle.italic,
+
                           fontSize: 11,
                           fontWeight: FontWeight.w800,
                           color: Colors.white.withValues(alpha: 0.8),
@@ -389,7 +389,7 @@ class ProfileScreen extends StatelessWidget {
                           'ACTIVITY LOG',
                           style: TextStyle(
                             fontFamily: 'Display',
-                            fontStyle: FontStyle.italic,
+
                             fontSize: 10,
                             fontWeight: FontWeight.w800,
                             color: Colors.white54,
@@ -400,7 +400,7 @@ class ProfileScreen extends StatelessWidget {
                           'M  T  W  T  F  S  S',
                           style: TextStyle(
                             fontFamily: 'Display',
-                            fontStyle: FontStyle.italic,
+
                             fontSize: 9.5,
                             fontWeight: FontWeight.w900,
                             color: Colors.white.withValues(alpha: 0.7),
@@ -473,10 +473,10 @@ class ProfileScreen extends StatelessWidget {
                         Icon(LucideIcons.sparkles, size: 14, color: APColors.onLime),
                         SizedBox(width: 6),
                         Text(
-                          'BUAT RECAP STORY (STRAVA-STYLE) →',
+                          'BUAT RECAP STORY',
                           style: TextStyle(
                             fontFamily: 'Display',
-                            fontStyle: FontStyle.italic,
+
                             fontSize: 11,
                             fontWeight: FontWeight.w900,
                             color: APColors.onLime,
@@ -535,7 +535,7 @@ class ProfileScreen extends StatelessWidget {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               const Text('PENCAPAIAN',
-                  style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 20.7, fontWeight: FontWeight.w800)),
+                  style: TextStyle(fontFamily: 'Display', fontSize: 20.7, fontWeight: FontWeight.w800)),
               GestureDetector(
                 onTap: () => Navigator.push(
                   context,
@@ -788,7 +788,7 @@ class ProfileScreen extends StatelessWidget {
                       unit,
                       style: TextStyle(
                         fontFamily: 'Display',
-                        fontStyle: FontStyle.italic,
+
                         fontWeight: FontWeight.w900,
                         fontSize: 8.5,
                         color: APColors.slate,
@@ -805,7 +805,7 @@ class ProfileScreen extends StatelessWidget {
                   key: ValueKey(value),
                   style: TextStyle(
                     fontFamily: 'Display',
-                    fontStyle: FontStyle.italic,
+
                     fontSize: 20,
                     fontWeight: FontWeight.w900,
                     color: APColors.ink,
@@ -817,7 +817,7 @@ class ProfileScreen extends StatelessWidget {
                 label,
                 style: TextStyle(
                   fontFamily: 'Display',
-                  fontStyle: FontStyle.italic,
+
                   fontSize: 9.5,
                   fontWeight: FontWeight.w800,
                   color: APColors.slate,
@@ -869,7 +869,7 @@ class ProfileScreen extends StatelessWidget {
                       label,
                       style: TextStyle(
                         fontFamily: 'Display',
-                        fontStyle: FontStyle.italic,
+
                         fontWeight: FontWeight.w800,
                         fontSize: 14,
                         color: danger ? Colors.red : AP.ink,

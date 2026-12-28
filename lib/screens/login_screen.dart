@@ -1,6 +1,7 @@
 import '../core/widgets/ap_shape.dart';
 import 'package:flutter/foundation.dart' show kDebugMode;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import '../core/utils/haptics.dart';
@@ -170,7 +171,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     children: [
                       const Text(
                         'KONFIGURASI GOOGLE OAUTH',
-                        style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                        style: TextStyle(fontFamily: 'Display', 
                             fontSize: 19.55, fontWeight: FontWeight.w800),
                       ),
                       Text(
@@ -258,20 +259,23 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     return ResponsiveContainer(
       child: SportyCourtBackdrop(
-        child: Scaffold(
+        child: AnnotatedRegion<SystemUiOverlayStyle>(value: SystemUiOverlayStyle.light, child: Scaffold(
           backgroundColor: Colors.transparent,
           body: Column(
           children: [
             ClipRRect(
               borderRadius: const BorderRadius.vertical(bottom: Radius.circular(28)),
               child: SizedBox(
-              height: 250,
+              height: 310,
               child: APPhoto(
-              asset: 'assets/images/banner.jpg',
-              scrim: .82,
+              asset: 'assets/images/foto_login.jpg',
+              alignment: Alignment.topCenter,
+              scrim: .9,
               child: SafeArea(
                 bottom: false,
-                child: Center(
+                // Logo sits low so it never covers the players' faces.
+                child: Align(
+                  alignment: Alignment.bottomCenter,
                   child: Stack(
                     alignment: Alignment.center,
                     children: [
@@ -287,7 +291,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 'ACE',
                                 style: TextStyle(
                                   fontFamily: 'Display',
-                                  fontStyle: FontStyle.italic,
+
                                   fontSize: 34,
                                   fontWeight: FontWeight.w900,
                                   color: APColors.lime,
@@ -299,7 +303,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 'PADEL',
                                 style: TextStyle(
                                   fontFamily: 'Display',
-                                  fontStyle: FontStyle.italic,
+
                                   fontSize: 34,
                                   fontWeight: FontWeight.w900,
                                   color: Colors.white,
@@ -317,7 +321,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   'PRO',
                                   style: TextStyle(
                                     fontFamily: 'Display',
-                                    fontStyle: FontStyle.italic,
+
                                     color: APColors.onLime,
                                     fontSize: 10,
                                     fontWeight: FontWeight.w900,
@@ -327,57 +331,10 @@ class _LoginScreenState extends State<LoginScreen> {
                               ),
                             ],
                           ).reveal(1),
-                          const SizedBox(height: 4),
-                          Text(
-                            'MATCH ZONE // WPT ARENA',
-                            style: TextStyle(
-                              fontFamily: 'Display',
-                              fontStyle: FontStyle.italic,
-                              color: Colors.white.withValues(alpha: .75),
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 1.2,
-                            ),
-                          ).reveal(2),
+                          
                         ],
                       ),
-                      // Floating vertical capsule badge (Inspired by Reference 1 Screen 1)
-                      Positioned(
-                        right: 14,
-                        top: 20,
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
-                          decoration: ShapeDecoration(
-                            color: APColors.lime,
-                            shape: const ChamferBorder(br: 8, tl: 4),
-                            shadows: [
-                              BoxShadow(
-                                color: APColors.lime.withValues(alpha: 0.4),
-                                blurRadius: 8,
-                                offset: const Offset(0, 2),
-                              ),
-                            ],
-                          ),
-                          child: const Row(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              Icon(LucideIcons.activity, size: 12, color: APColors.onLime),
-                              SizedBox(width: 4),
-                              Text(
-                                'SERVE & SCORE',
-                                style: TextStyle(
-                                  fontFamily: 'Display',
-                                  fontStyle: FontStyle.italic,
-                                  color: APColors.onLime,
-                                  fontSize: 9.5,
-                                  fontWeight: FontWeight.w900,
-                                  letterSpacing: 0.4,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
+                      
                     ],
                   ),
                 ),
@@ -390,7 +347,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   children: [
                     const SizedBox(height: 20),
                     Text(_register ? 'Buat Akun Baru' : 'Selamat Datang',
-                        style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 24.64, fontWeight: FontWeight.w800, color: AP.ink, letterSpacing: -0.4))
+                        style: TextStyle(fontFamily: 'Display', fontSize: 24.64, fontWeight: FontWeight.w800, color: AP.ink, letterSpacing: -0.4))
                         .reveal(3),
                     const SizedBox(height: 6),
                     Text(
@@ -470,7 +427,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                 child: _isLoading
                                     ? const SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white))
                                     : Text(_register ? 'Daftar' : 'Masuk',
-                                        style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 18, fontWeight: FontWeight.w800)),
+                                        style: const TextStyle(fontFamily: 'Display', fontSize: 18, fontWeight: FontWeight.w800)),
                               ),
                             ),
                             TextButton(
@@ -514,7 +471,7 @@ class _LoginScreenState extends State<LoginScreen> {
                             _buildGoogleGLogo(),
                             const SizedBox(width: 12),
                             Text('Masuk dengan Google',
-                                style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 18.4, fontWeight: FontWeight.w800, color: AP.ink)),
+                                style: TextStyle(fontFamily: 'Display', fontSize: 18.4, fontWeight: FontWeight.w800, color: AP.ink)),
                           ],
                         ),
                       ),
@@ -528,55 +485,6 @@ class _LoginScreenState extends State<LoginScreen> {
                         child: Text('Lihat-lihat dulu sebagai Tamu',
                             style: TextStyle(color: AP.slate, fontWeight: FontWeight.w700, fontSize: 14)),
                       ).reveal(7),
-                    const SizedBox(height: 12),
-                    // High-Voltage Feature Card (Inspired by Reference 1 Screen 1)
-                    Container(
-                      padding: const EdgeInsets.all(14),
-                      decoration: const ShapeDecoration(
-                        color: APColors.lime,
-                        shape: ChamferBorder(br: 14, tl: 6),
-                      ),
-                      child: Row(
-                        children: [
-                          Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: const BoxDecoration(
-                              color: APColors.onLime,
-                              shape: BoxShape.circle,
-                            ),
-                            child: const APRacketIcon(color: APColors.lime, size: 18),
-                          ),
-                          const SizedBox(width: 12),
-                          const Expanded(
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  'GAME INSIGHTS & HIGHLIGHTS',
-                                  style: TextStyle(
-                                    fontFamily: 'Display',
-                                    fontStyle: FontStyle.italic,
-                                    fontSize: 12.5,
-                                    fontWeight: FontWeight.w900,
-                                    color: APColors.onLime,
-                                    letterSpacing: 0.3,
-                                  ),
-                                ),
-                                SizedBox(height: 2),
-                                Text(
-                                  'Pesan lapangan, mabar turnamen, & sewa gear resmi',
-                                  style: TextStyle(
-                                    fontSize: 11,
-                                    color: Color(0xFF1E2805),
-                                    fontWeight: FontWeight.w600,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
                     const SizedBox(height: 12),
                     // Panduan setup untuk pengembang: tidak ditampilkan di build release.
                     if (kDebugMode)
@@ -608,7 +516,7 @@ class _LoginScreenState extends State<LoginScreen> {
             ),
           ],
         ),
-      ),
+      )),
     ),
   );
 }

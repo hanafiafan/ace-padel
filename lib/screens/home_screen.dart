@@ -31,8 +31,6 @@ class _HomeScreenState extends State<HomeScreen> {
   String _query = '';
   String _cat = 'Semua';
   bool? _indoorFilter;
-  int _selectedDayIndex = 0;
-  String _tournamentCategory = 'SEMUA';
 
   void _rebuild() {
     if (mounted) setState(() {});
@@ -70,7 +68,7 @@ class _HomeScreenState extends State<HomeScreen> {
         return list.where((c) => c.indoor).toList();
       case 'Outdoor':
         return list.where((c) => !c.indoor).toList();
-      case 'Terdekat':
+      case 'Rating':
         return [...list]..sort((a, b) => b.rating.compareTo(a.rating));
       default: // Semua, Promo
         return list;
@@ -149,7 +147,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 children: [
                   const Text(
                     'FILTER & PREFERENSI',
-                    style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 20.7, fontWeight: FontWeight.w800),
+                    style: TextStyle(fontFamily: 'Display', fontSize: 20.7, fontWeight: FontWeight.w800),
                   ),
                   if (_indoorFilter != null)
                     TextButton(
@@ -251,367 +249,68 @@ class _HomeScreenState extends State<HomeScreen> {
           onRefresh: _refreshAll,
           padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
           children: [
-            // SOLID ROYAL BLUE ACTION HEADER (Reference 1 Screen 2 & Reference 2 Screen 2)
-            Container(
-              decoration: const ShapeDecoration(
-                color: Color(0xFF1632E6),
-                shape: ChamferBorder(br: 24, tl: 8),
-                shadows: [
-                  BoxShadow(
-                    color: Color(0x401632E6),
-                    blurRadius: 20,
-                    offset: Offset(0, 6),
-                  ),
-                ],
-              ),
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 18),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  // Top Row: Avatar + Location + Theme + Bell
-                  Row(
-                    children: [
-                      GestureDetector(
-                        onTap: () {
-                          APHaptics.light();
-                          tabIndex.value = 4; // Profil
-                        },
-                        child: Container(
-                          width: 38,
-                          height: 38,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.2),
-                            shape: BoxShape.circle,
-                            border: Border.all(color: APColors.lime, width: 2),
-                          ),
-                          child: const Center(
-                            child: Icon(LucideIcons.userRound, color: Colors.white, size: 18),
-                          ),
-                        ),
-                      ),
-                      const SizedBox(width: 10),
-                      // Location Dropdown Selector (Reference 2 Screen 1: "London ⌄")
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
-                        decoration: ShapeDecoration(
-                          color: Colors.white.withValues(alpha: 0.18),
-                          shape: const ChamferBorder(br: 8, tl: 4),
-                        ),
-                        child: const Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Icon(LucideIcons.mapPin, color: APColors.lime, size: 13),
-                            SizedBox(width: 5),
-                            Text(
-                              'Jakarta Selatan',
-                              style: TextStyle(
-                                fontFamily: 'Display',
-                                fontStyle: FontStyle.italic,
-                                color: Colors.white,
-                                fontSize: 12,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                            SizedBox(width: 3),
-                            Icon(LucideIcons.chevronDown, color: Colors.white70, size: 14),
-                          ],
-                        ),
-                      ),
-                      const Spacer(),
-                      // Frosted Theme Toggle
-                      GestureDetector(
-                        onTap: () {
-                          APHaptics.light();
-                          ThemeController.instance.set(APTheme.isDark ? ThemeMode.light : ThemeMode.dark);
-                        },
-                        child: Container(
-                          width: 36,
-                          height: 36,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.18),
-                            shape: BoxShape.circle,
-                          ),
-                          child: Icon(APTheme.isDark ? LucideIcons.sun : LucideIcons.moon, color: Colors.white, size: 18),
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      // Frosted Bell Button
-                      GestureDetector(
-                        onTap: () {
-                          APHaptics.light();
-                          Navigator.push(context, MaterialPageRoute(builder: (_) => const NotificationsScreen()));
-                        },
-                        child: Container(
-                          width: 36,
-                          height: 36,
-                          decoration: BoxDecoration(
-                            color: Colors.white.withValues(alpha: 0.18),
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Center(
-                            child: Icon(LucideIcons.bell, color: Colors.white, size: 18),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  // Title & Month Selector Row (Reference 1 Screen 2)
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    crossAxisAlignment: CrossAxisAlignment.end,
-                    children: [
-                      const Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              'PADEL ARENA ZONE',
-                              style: TextStyle(
-                                fontFamily: 'Display',
-                                fontStyle: FontStyle.italic,
-                                color: APColors.lime,
-                                fontSize: 10.5,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: 0.8,
-                              ),
-                            ),
-                            SizedBox(height: 2),
-                            Text(
-                              'Padel Action Now',
-                              style: TextStyle(
-                                fontFamily: 'Display',
-                                fontStyle: FontStyle.italic,
-                                color: Colors.white,
-                                fontSize: 23,
-                                fontWeight: FontWeight.w900,
-                                letterSpacing: -0.3,
-                              ),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                          ],
-                        ),
-                      ),
-                      const SizedBox(width: 8),
-                      // Month Selector Capsule "< November >"
-                      Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                        decoration: ShapeDecoration(
-                          color: Colors.white.withValues(alpha: 0.15),
-                          shape: const ChamferBorder(br: 8, tl: 4),
-                        ),
-                        child: const Text(
-                          '‹ Nov 2026 ›',
-                          style: TextStyle(
-                            fontFamily: 'Display',
-                            fontStyle: FontStyle.italic,
-                            color: Colors.white,
-                            fontSize: 11,
-                            fontWeight: FontWeight.w800,
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  const SizedBox(height: 16),
-
-                  // Horizontal Date Strip on Royal Blue (Reference 1 Screen 2)
-                  SizedBox(
-                    height: 52,
-                    child: ListView.separated(
-                      scrollDirection: Axis.horizontal,
-                      itemCount: 7,
-                      separatorBuilder: (_, __) => const SizedBox(width: 8),
-                      itemBuilder: (_, i) {
-                        final day = DateTime.now().add(Duration(days: i));
-                        final isSel = _selectedDayIndex == i;
-                        return GestureDetector(
-                          onTap: () {
-                            APHaptics.light();
-                            setState(() => _selectedDayIndex = i);
-                          },
-                          child: Container(
-                            width: 50,
-                            decoration: ShapeDecoration(
-                              color: isSel ? APColors.lime : Colors.white.withValues(alpha: 0.12),
-                              shape: const ChamferBorder(br: 12, tl: 4),
-                              shadows: isSel
-                                  ? [
-                                      BoxShadow(
-                                        color: APColors.lime.withValues(alpha: 0.4),
-                                        blurRadius: 10,
-                                        offset: const Offset(0, 3),
-                                      ),
-                                    ]
-                                  : null,
-                            ),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Text(
-                                  DateFormat('EEE').format(day).toUpperCase(),
-                                  style: TextStyle(
-                                    fontFamily: 'Display',
-                                    fontStyle: FontStyle.italic,
-                                    fontSize: 9.5,
-                                    fontWeight: FontWeight.w800,
-                                    color: isSel ? APColors.onLime : Colors.white70,
-                                  ),
-                                ),
-                                const SizedBox(height: 1),
-                                Text(
-                                  '${day.day}',
-                                  style: TextStyle(
-                                    fontFamily: 'Display',
-                                    fontStyle: FontStyle.italic,
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w900,
-                                    color: isSel ? APColors.onLime : Colors.white,
-                                  ),
-                                ),
-                                if (isSel)
-                                  Container(
-                                    width: 4,
-                                    height: 4,
-                                    margin: const EdgeInsets.only(top: 2),
-                                    decoration: const BoxDecoration(
-                                      color: APColors.onLime,
-                                      shape: BoxShape.circle,
-                                    ),
-                                  ),
-                              ],
-                            ),
-                          ),
-                        );
-                      },
+            // Header: profil, tema, notifikasi
+            Row(
+              children: [
+                GestureDetector(
+                  onTap: () {
+                    APHaptics.light();
+                    tabIndex.value = 4; // Profil
+                  },
+                  child: Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: AP.surface,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: APColors.blue, width: 2),
+                    ),
+                    child: Center(
+                      child: Icon(LucideIcons.userRound, color: AP.ink, size: 18),
                     ),
                   ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 16),
-
-            // Tournament Category Filter Chips (Reference 1 Screen 2)
-            SizedBox(
-              height: 38,
-              child: ListView(
-                scrollDirection: Axis.horizontal,
-                children: [
-                  Container(
-                    width: 38,
-                    height: 38,
-                    margin: const EdgeInsets.only(right: 8),
-                    decoration: const ShapeDecoration(
-                      color: APColors.lime,
-                      shape: ChamferBorder(br: 8, tl: 4),
-                    ),
-                    child: const Icon(LucideIcons.slidersHorizontal, size: 18, color: APColors.onLime),
-                  ),
-                  for (final cat in ['SEMUA', 'TURNAMEN', 'LIGA', 'FUN GAME', 'OPEN MABAR'])
-                    Padding(
-                      padding: const EdgeInsets.only(right: 8),
-                      child: GestureDetector(
-                        onTap: () {
-                          APHaptics.light();
-                          setState(() => _tournamentCategory = cat);
-                        },
-                        child: Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-                          decoration: ShapeDecoration(
-                            color: _tournamentCategory == cat ? APColors.blue : AP.surface,
-                            shape: const ChamferBorder(br: 10, tl: 4),
-                            shadows: _tournamentCategory == cat ? APShadows.primaryButton : null,
-                          ),
-                          child: Text(
-                            cat,
-                            style: TextStyle(
-                              fontFamily: 'Display',
-                              fontStyle: FontStyle.italic,
-                              color: _tournamentCategory == cat ? Colors.white : AP.ink,
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w900,
-                              letterSpacing: 0.4,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
-            ),
-
-            const SizedBox(height: 16),
-
-            // QUICK START CARD (Inspired by Reference 4 Screen 1)
-            GestureDetector(
-              onTap: () {
-                APHaptics.medium();
-                tabIndex.value = 1; // Ke Courts
-              },
-              child: Container(
-                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-                decoration: ShapeDecoration(
-                  color: APColors.lime,
-                  shape: const ChamferBorder(br: 18, tl: 6),
-                  shadows: [
-                    BoxShadow(
-                      color: APColors.lime.withValues(alpha: 0.35),
-                      blurRadius: 14,
-                      offset: const Offset(0, 4),
-                    ),
-                  ],
                 ),
-                child: Row(
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(9),
-                      decoration: const BoxDecoration(
-                        color: APColors.onLime,
-                        shape: BoxShape.circle,
-                      ),
-                      child: const Icon(LucideIcons.play, color: APColors.lime, size: 18),
+                const Spacer(),
+                // Frosted Theme Toggle
+                GestureDetector(
+                  onTap: () {
+                    APHaptics.light();
+                    ThemeController.instance.set(APTheme.isDark ? ThemeMode.light : ThemeMode.dark);
+                  },
+                  child: Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: AP.surface,
+                      shape: BoxShape.circle,
                     ),
-                    const SizedBox(width: 12),
-                    const Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            'QUICK START // PESAN LAPANGAN',
-                            style: TextStyle(
-                              fontFamily: 'Display',
-                              fontStyle: FontStyle.italic,
-                              fontWeight: FontWeight.w900,
-                              fontSize: 14.5,
-                              color: APColors.onLime,
-                              letterSpacing: 0.3,
-                            ),
-                          ),
-                          SizedBox(height: 1),
-                          Text(
-                            '16 arena siap tanding • Konfirmasi instan',
-                            style: TextStyle(
-                              color: Color(0xFF1E2805),
-                              fontSize: 11.5,
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    const Icon(LucideIcons.arrowRight, color: APColors.onLime, size: 20),
-                  ],
+                    child: Icon(APTheme.isDark ? LucideIcons.sun : LucideIcons.moon, color: AP.ink, size: 18),
+                  ),
                 ),
-              ),
+                const SizedBox(width: 8),
+                // Frosted Bell Button
+                GestureDetector(
+                  onTap: () {
+                    APHaptics.light();
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => const NotificationsScreen()));
+                  },
+                  child: Container(
+                    width: 48,
+                    height: 48,
+                    decoration: BoxDecoration(
+                      color: AP.surface,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Center(
+                      child: Icon(LucideIcons.bell, color: AP.ink, size: 18),
+                    ),
+                  ),
+                ),
+              ],
             ),
 
             const SizedBox(height: 16),
-            const SizedBox(height: 14),
+
             AnimatedBuilder(
               animation: UserStore.instance,
               builder: (context, _) {
@@ -860,40 +559,18 @@ next.court.image, fallbackUrl: next.court.imageUrl,
                   .map((c) => CourtRow(court: c, onTap: () => _openCourt(c))),
           ] else ...[
             APQuickActions(actions: [
-              APQuickAction(
-                const APRacketIcon(),
-                'Sewa Court',
-                () => tabIndex.value = 1,
-                tag: 'BOOK',
-                color: AP.blue,
-              ),
-              APQuickAction(
-                const Icon(LucideIcons.swords),
-                'Mabar',
-                () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MatchesScreen())),
-                tag: 'MATCH',
-                color: const Color(0xFF6366F1),
-              ),
-              APQuickAction(
-                const Icon(LucideIcons.medal),
-                'Coach',
-                () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CoachesScreen())),
-                tag: 'PRO',
-                color: const Color(0xFF10B981),
-              ),
-              APQuickAction(
-                const Icon(LucideIcons.zap),
-                'Promo',
-                _copyPromoCode,
-                tag: 'SALE',
-                color: const Color(0xFFF59E0B),
-              ),
+              APQuickAction('assets/images/ikon_court.jpg', 'Sewa Court', () => tabIndex.value = 1),
+              APQuickAction('assets/images/ikon_mabar.jpg', 'Mabar',
+                  () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MatchesScreen()))),
+              APQuickAction('assets/images/ikon_coach.jpg', 'Coach',
+                  () => Navigator.push(context, MaterialPageRoute(builder: (_) => const CoachesScreen()))),
+              APQuickAction('assets/images/ikon_promo.jpg', 'Promo', _copyPromoCode),
             ]),
             const SizedBox(height: 22),
             APBannerCarousel(banners: [
               APBannerData(
-                asset: 'assets/images/court1.jpg',
-                alignment: const Alignment(0, .6),
+                asset: 'assets/images/foto_promo.jpg',
+                alignment: const Alignment(.4, -.3),
                 tag: 'Promo member',
                 title: 'Diskon Rp25.000',
                 subtitle: 'Akhir pekan • kode ACEWEEKEND',
@@ -901,7 +578,7 @@ next.court.image, fallbackUrl: next.court.imageUrl,
                 onTap: _copyPromoCode,
               ),
               APBannerData(
-                asset: 'assets/images/court_nine_monas.jpg',
+                asset: 'assets/images/foto_mabar.jpg',
                 tag: 'Komunitas',
                 title: 'Cari lawan, main bareng',
                 subtitle: 'Open match tiap malam',
@@ -909,13 +586,36 @@ next.court.image, fallbackUrl: next.court.imageUrl,
                 onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const MatchesScreen())),
               ),
               APBannerData(
-                asset: 'assets/images/court_hpc_atlas_bali.jpg',
+                asset: 'assets/images/foto_bali.jpg',
                 tag: 'Venue pilihan',
                 title: 'Main outdoor di Bali',
                 subtitle: 'Court dengan view sunset',
                 cta: 'Jelajahi',
                 onTap: () => tabIndex.value = 1,
               ),
+            ]),
+
+            const SizedBox(height: 24),
+            const SectionHeader('Cara main'),
+            Row(children: [
+              for (final (icon, label) in const [
+                (LucideIcons.mapPin, 'Pilih lapangan'),
+                (LucideIcons.calendarClock, 'Atur jadwal'),
+                (LucideIcons.qrCode, 'Scan e-tiket'),
+              ])
+                Expanded(
+                  child: Column(children: [
+                    CircleAvatar(
+                      radius: 24,
+                      backgroundColor: AP.surface,
+                      child: Icon(icon, size: 20, color: AP.blue),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(label,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: AP.ink, fontSize: 12, fontWeight: FontWeight.w600)),
+                  ]),
+                ),
             ]),
 
             const SizedBox(height: 24),
@@ -938,281 +638,21 @@ next.court.image, fallbackUrl: next.court.imageUrl,
                 if (matches.isEmpty) return const SizedBox.shrink();
                 final m = matches.first;
 
-                return Container(
-                  padding: const EdgeInsets.all(10),
-                  decoration: const ShapeDecoration(
-                    color: APColors.lime, // Outer neon-lime container from Reference 1 Screen 2!
-                    shape: ChamferBorder(br: 20, tl: 8),
-                    shadows: [
-                      BoxShadow(
-                        color: Color(0x40D4FF00),
-                        blurRadius: 14,
-                        offset: Offset(0, 4),
-                      ),
-                    ],
-                  ),
-                  child: Container(
-                    padding: const EdgeInsets.all(14),
-                    decoration: const ShapeDecoration(
-                      color: Colors.white, // Inner white score panel from Reference 1 Screen 2!
-                      shape: ChamferBorder(br: 16, tl: 6),
+                return Card(
+                  margin: EdgeInsets.zero,
+                  color: AP.surface,
+                  child: ListTile(
+                    contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+                    leading: _roundIcon('assets/images/ikon_mabar.jpg'),
+                    title: Text(m.title, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    subtitle: Text(
+                      '${m.court.name} • ${m.time} WIB • Rp${m.pricePerPlayer}k\n'
+                      '${m.maxPlayers - m.currentPlayers} slot tersisa',
                     ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        // Header Row
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            const Row(
-                              children: [
-                                Text(
-                                  "GENTLEMEN'S DOUBLES",
-                                  style: TextStyle(
-                                    fontFamily: 'Display',
-                                    fontStyle: FontStyle.italic,
-                                    fontWeight: FontWeight.w900,
-                                    fontSize: 12,
-                                    color: Color(0xFF1E3A2B),
-                                    letterSpacing: 0.4,
-                                  ),
-                                ),
-                                SizedBox(width: 6),
-                                Text(
-                                  '// ROUND OF 8',
-                                  style: TextStyle(
-                                    fontFamily: 'Display',
-                                    fontStyle: FontStyle.italic,
-                                    fontWeight: FontWeight.w700,
-                                    fontSize: 10.5,
-                                    color: Color(0xFF6B7280),
-                                  ),
-                                ),
-                              ],
-                            ),
-                            Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2.5),
-                              decoration: BoxDecoration(
-                                color: const Color(0xFFD1FAE5),
-                                borderRadius: BorderRadius.circular(20),
-                              ),
-                              child: Text(
-                                '${m.maxPlayers - m.currentPlayers} SLOTS LEFT',
-                                style: const TextStyle(
-                                  fontFamily: 'Display',
-                                  fontStyle: FontStyle.italic,
-                                  fontWeight: FontWeight.w900,
-                                  fontSize: 9.5,
-                                  color: Color(0xFF065F46),
-                                  letterSpacing: 0.4,
-                                ),
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 12),
-
-                        // Teams Lineup
-                        Row(
-                          children: [
-                            // Team 1 (French flag / Team Baseline)
-                            Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Container(
-                                        width: 22,
-                                        height: 22,
-                                        decoration: const BoxDecoration(
-                                          shape: BoxShape.circle,
-                                          image: DecorationImage(
-                                            image: NetworkImage('https://flagcdn.com/w40/fr.png'),
-                                            fit: BoxFit.cover,
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(width: 6),
-                                      const Flexible(
-                                        child: Text(
-                                          'Team Baseline',
-                                          style: TextStyle(
-                                            fontFamily: 'Display',
-                                            fontStyle: FontStyle.italic,
-                                            fontWeight: FontWeight.w900,
-                                            fontSize: 13.5,
-                                            color: Color(0xFF0F172A),
-                                          ),
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                  const SizedBox(height: 3),
-                                  Text(
-                                    '${m.hostName.split(' ').first} • Juan Lebrón',
-                                    style: const TextStyle(color: Color(0xFF64748B), fontSize: 10.5, fontWeight: FontWeight.w600),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ],
-                              ),
-                            ),
-
-                            // Center ball
-                            Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 8),
-                              child: Container(
-                                width: 22,
-                                height: 22,
-                                decoration: const BoxDecoration(
-                                  color: APColors.lime,
-                                  shape: BoxShape.circle,
-                                ),
-                                child: const Center(
-                                  child: Text(
-                                    'vs',
-                                    style: TextStyle(
-                                      fontSize: 9.5,
-                                      fontWeight: FontWeight.w900,
-                                      color: APColors.onLime,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ),
-
-                            // Team 2 (USA flag / Team Smashers)
-                            const Expanded(
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.end,
-                                children: [
-                                  Row(
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    children: [
-                                      Flexible(
-                                        child: Text(
-                                          'Team Smashers',
-                                          style: TextStyle(
-                                            fontFamily: 'Display',
-                                            fontStyle: FontStyle.italic,
-                                            fontWeight: FontWeight.w900,
-                                            fontSize: 13.5,
-                                            color: Color(0xFF0F172A),
-                                          ),
-                                          maxLines: 1,
-                                          overflow: TextOverflow.ellipsis,
-                                        ),
-                                      ),
-                                      SizedBox(width: 6),
-                                      CircleAvatar(
-                                        radius: 11,
-                                        backgroundImage: NetworkImage('https://flagcdn.com/w40/us.png'),
-                                      ),
-                                    ],
-                                  ),
-                                  SizedBox(height: 3),
-                                  Text(
-                                    'Jack Hunter • Ale Galán',
-                                    style: TextStyle(color: Color(0xFF64748B), fontSize: 10.5, fontWeight: FontWeight.w600),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ],
-                              ),
-                            ),
-                          ],
-                        ),
-
-                        const SizedBox(height: 12),
-
-                        // Score Tiles Row (Reference 1 Screen 2: [ 6 ] [ 4 ] [ 5 ] vs [ 1 ] [ 6 ] [ 5 ])
-                        Container(
-                          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 10),
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFF8FAFC),
-                            borderRadius: BorderRadius.circular(10),
-                            border: Border.all(color: const Color(0xFFE2E8F0)),
-                          ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    'VENUE: ${m.court.name.toUpperCase()}',
-                                    style: const TextStyle(
-                                      fontFamily: 'Display',
-                                      fontStyle: FontStyle.italic,
-                                      fontSize: 9.5,
-                                      fontWeight: FontWeight.w800,
-                                      color: Color(0xFF64748B),
-                                    ),
-                                  ),
-                                  Text(
-                                    'JAM: ${m.time} WIB • Rp${m.pricePerPlayer}k',
-                                    style: const TextStyle(
-                                      fontFamily: 'Display',
-                                      fontStyle: FontStyle.italic,
-                                      fontSize: 10.5,
-                                      fontWeight: FontWeight.w900,
-                                      color: APColors.blueDark,
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              Row(
-                                children: [
-                                  _homeScoreTile('6', '1', false),
-                                  const SizedBox(width: 5),
-                                  _homeScoreTile('4', '6', false),
-                                  const SizedBox(width: 5),
-                                  _homeScoreTile('5', '5', true),
-                                ],
-                              ),
-                            ],
-                          ),
-                        ),
-
-                        const SizedBox(height: 10),
-
-                        // Action Button
-                        SizedBox(
-                          width: double.infinity,
-                          height: 40,
-                          child: ElevatedButton.icon(
-                            onPressed: () {
-                              Navigator.push(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => const MatchesScreen(),
-                                ),
-                              );
-                            },
-                            icon: const Icon(LucideIcons.swords, size: 15),
-                            label: Text(
-                              'GABUNG OPEN MATCH // TERSISA ${m.maxPlayers - m.currentPlayers} SLOT',
-                              style: const TextStyle(
-                                fontFamily: 'Display',
-                                fontStyle: FontStyle.italic,
-                                fontWeight: FontWeight.w900,
-                                fontSize: 11.5,
-                                letterSpacing: 0.4,
-                              ),
-                            ),
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: APColors.blueDark,
-                              foregroundColor: APColors.lime,
-                              elevation: 0,
-                              shape: const ChamferBorder(br: 8, tl: 4),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ),
+                    isThreeLine: true,
+                    trailing: const Icon(LucideIcons.chevronRight),
+                    onTap: () => Navigator.push(context,
+                        MaterialPageRoute(builder: (_) => const MatchesScreen())),
                   ),
                 );
               },
@@ -1249,26 +689,7 @@ next.court.image, fallbackUrl: next.court.imageUrl,
               ),
               child: Row(
                 children: [
-                  Container(
-                    width: 50,
-                    height: 50,
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topLeft,
-                        end: Alignment.bottomRight,
-                        colors: [
-                          const Color(0xFF10B981).withValues(alpha: 0.22),
-                          const Color(0xFF10B981).withValues(alpha: 0.08),
-                        ],
-                      ),
-                      borderRadius: BorderRadius.circular(14),
-                      border: Border.all(
-                        color: const Color(0xFF10B981).withValues(alpha: 0.45),
-                        width: 1.2,
-                      ),
-                    ),
-                    child: const Icon(LucideIcons.graduationCap, color: Color(0xFF10B981), size: 24),
-                  ),
+                  _roundIcon('assets/images/ikon_coach.jpg'),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
@@ -1286,7 +707,7 @@ next.court.image, fallbackUrl: next.court.imageUrl,
                                 'FIP PRO',
                                 style: TextStyle(
                                   fontFamily: 'Display',
-                                  fontStyle: FontStyle.italic,
+
                                   color: Colors.white,
                                   fontSize: 8.5,
                                   fontWeight: FontWeight.w900,
@@ -1299,7 +720,7 @@ next.court.image, fallbackUrl: next.court.imageUrl,
                                 'PRIVATE CLINIC & COACH',
                                 style: TextStyle(
                                   fontFamily: 'Display',
-                                  fontStyle: FontStyle.italic,
+
                                   fontWeight: FontWeight.w900,
                                   fontSize: 13.5,
                                   color: APColors.ink,
@@ -1340,7 +761,7 @@ next.court.image, fallbackUrl: next.court.imageUrl,
                       'BOOK',
                       style: TextStyle(
                         fontFamily: 'Display',
-                        fontStyle: FontStyle.italic,
+
                         fontWeight: FontWeight.w900,
                         fontSize: 12,
                         letterSpacing: 0.5,
@@ -1369,7 +790,7 @@ next.court.image, fallbackUrl: next.court.imageUrl,
             SingleChildScrollView(
               scrollDirection: Axis.horizontal,
               child: Row(
-                children: ['Semua', 'Indoor', 'Outdoor', 'Terdekat'].map((cat) {
+                children: ['Semua', 'Indoor', 'Outdoor', 'Rating'].map((cat) {
                   final sel = _cat == cat;
                   return Padding(
                     padding: const EdgeInsets.only(right: 8),
@@ -1403,7 +824,7 @@ next.court.image, fallbackUrl: next.court.imageUrl,
                               cat.toUpperCase(),
                               style: TextStyle(
                                 fontFamily: 'Display',
-                                fontStyle: FontStyle.italic,
+
                                 color: sel ? Colors.white : APColors.ink,
                                 fontWeight: FontWeight.w800,
                                 fontSize: 13,
@@ -1421,7 +842,7 @@ next.court.image, fallbackUrl: next.court.imageUrl,
             const SizedBox(height: 8),
             SectionHeader(
               _cat == 'Semua' || _cat == 'Promo'
-                  ? 'Lapangan terdekat'
+                  ? 'Lapangan'
                   : 'Lapangan $_cat',
               action: 'Lihat semua',
               onAction: () => tabIndex.value = 1,
@@ -1436,41 +857,11 @@ next.court.image, fallbackUrl: next.court.imageUrl,
   );
 }
 
-  Widget _homeScoreTile(String s1, String s2, bool isCurrent) {
-    return Container(
-      width: 36,
-      padding: const EdgeInsets.symmetric(vertical: 3),
-      decoration: ShapeDecoration(
-        color: isCurrent ? APColors.lime : const Color(0xFFE2E8F0),
-        shape: const ChamferBorder(br: 5, tl: 2),
-      ),
-      child: Column(
-        children: [
-          Text(
-            s1,
-            style: const TextStyle(
-              fontFamily: 'Display',
-              fontStyle: FontStyle.italic,
-              fontWeight: FontWeight.w900,
-              fontSize: 13,
-              color: Color(0xFF0F172A),
-            ),
-          ),
-          Container(height: 1, width: 16, color: Colors.black26),
-          Text(
-            s2,
-            style: const TextStyle(
-              fontFamily: 'Display',
-              fontStyle: FontStyle.italic,
-              fontWeight: FontWeight.w900,
-              fontSize: 13,
-              color: Color(0xFF0F172A),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
+
+  Widget _roundIcon(String asset) => ClipRRect(
+        borderRadius: BorderRadius.circular(12),
+        child: Image.asset(asset, width: 48, height: 48, cacheWidth: 144),
+      );
 
   Widget _emptyResults() =>  Padding(
         padding: const EdgeInsets.only(top: 40),

@@ -22,14 +22,8 @@ class SettingsScreen extends StatefulWidget {
 
 class _SettingsScreenState extends State<SettingsScreen> {
   static const _prefs = {
-    'notif_reminder': ('Pengingat Jadwal Sesi', 'Notifikasi 2 jam sebelum waktu booking dimulai', true),
-    'notif_match': ('Open Mabar & Turnamen', 'Pemberitahuan bila ada slot mabar baru di sekitar Anda', true),
-    'notif_weather': ('Peringatan Cuaca & Venue', 'Update kondisi outdoor court dan status angin/hujan', false),
-    'notif_promo': ('Promo Member & Flash Sale', 'Penawaran diskon sewa dan voucher raket turnamen', true),
-    'haptics': ('Haptic Engine Atletik', 'Umpan balik getar taktis pada sentuhan tombol & stepper', true),
-    'sound_fx': ('Audio Whistle & Padel FX', 'Efek suara pukulan padel dan peluit saat aksi selesai', false),
-    'health_sync': ('Sinkronisasi Apple / Health Connect', 'Kirim data kalori & durasi match ke Apple Health / Fit', true),
-    'public_dupr': ('Tampilkan Peringkat di Publik', 'Izinkan pemain lain melihat rating DUPR & statistik Anda', true),
+    'notif_reminder': ('Pengingat Jadwal', 'Notifikasi 1 jam sebelum waktu booking dimulai', true),
+    'haptics': ('Getaran', 'Getar saat tombol disentuh', true),
   };
 
   final Map<String, bool> _values = {for (final e in _prefs.entries) e.key: e.value.$3};
@@ -131,10 +125,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
             elevation: 0,
             foregroundColor: AP.ink,
             title: Text(
-              'PENGATURAN SISTEM',
+              'PENGATURAN',
               style: TextStyle(
                 fontFamily: 'Display',
-                fontStyle: FontStyle.italic,
+
                 fontWeight: FontWeight.w900,
                 fontSize: 22,
                 color: AP.ink,
@@ -145,7 +139,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 36),
             children: [
               // 1. Tampilan & Mode Gelap
-              _sectionHeader('TAMPILAN & TEMA ARENA', LucideIcons.palette),
+              _sectionHeader('TAMPILAN', LucideIcons.palette),
               Container(
                 padding: const EdgeInsets.all(6),
                 decoration: _cardDeco(),
@@ -183,7 +177,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                                   ThemeController.label(m).toUpperCase(),
                                   style: TextStyle(
                                     fontFamily: 'Display',
-                                    fontStyle: FontStyle.italic,
+
                                     fontSize: 11,
                                     fontWeight: FontWeight.w900,
                                     color: mode == m ? APColors.onLime : AP.slate,
@@ -202,18 +196,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
               const SizedBox(height: 18),
 
               // 2. Notifikasi & Telemetri Real-time
-              _sectionHeader('NOTIFIKASI & TELEMETRI', LucideIcons.bell),
+              _sectionHeader('NOTIFIKASI', LucideIcons.bell),
               Container(
                 decoration: _cardDeco(),
                 child: Column(
                   children: [
                     _switchItem('notif_reminder'),
-                    Divider(height: 1, color: AP.line),
-                    _switchItem('notif_match'),
-                    Divider(height: 1, color: AP.line),
-                    _switchItem('notif_weather'),
-                    Divider(height: 1, color: AP.line),
-                    _switchItem('notif_promo'),
                   ],
                 ),
               ),
@@ -221,14 +209,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
               const SizedBox(height: 18),
 
               // 3. Hardware & Umpan Balik Taktis
-              _sectionHeader('HARDWARE & HAPTIC ENGINE', LucideIcons.vibrate),
+              _sectionHeader('GETARAN', LucideIcons.vibrate),
               Container(
                 decoration: _cardDeco(),
                 child: Column(
                   children: [
                     _switchItem('haptics'),
-                    Divider(height: 1, color: AP.line),
-                    _switchItem('sound_fx'),
                   ],
                 ),
               ),
@@ -236,15 +222,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
               const SizedBox(height: 18),
 
               // 4. Integrasi Olahraga & Privasi
-              _sectionHeader('DATA OLAHRAGA & PRIVASI', LucideIcons.shieldCheck),
+              _sectionHeader('DATA & PRIVASI', LucideIcons.shieldCheck),
               Container(
                 decoration: _cardDeco(),
                 child: Column(
                   children: [
-                    _switchItem('health_sync'),
-                    Divider(height: 1, color: AP.line),
-                    _switchItem('public_dupr'),
-                    Divider(height: 1, color: AP.line),
                     // Clear Cache Action
                     ListTile(
                       leading: Container(
@@ -332,7 +314,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           'v1.0.0 (build 1)',
                           style: TextStyle(
                             fontFamily: 'Display',
-                            fontStyle: FontStyle.italic,
+
                             color: APColors.onLime,
                             fontSize: 9.5,
                             fontWeight: FontWeight.w900,
@@ -367,7 +349,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                             _apiStatus,
                             style: TextStyle(
                               fontFamily: 'Display',
-                              fontStyle: FontStyle.italic,
+
                               fontWeight: FontWeight.w900,
                               fontSize: 11,
                               color: _apiOnline ? const Color(0xFF10B981) : const Color(0xFFEF4444),
@@ -436,7 +418,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
               title,
               style: TextStyle(
                 fontFamily: 'Display',
-                fontStyle: FontStyle.italic,
+
                 fontSize: 13,
                 fontWeight: FontWeight.w900,
                 color: AP.ink,

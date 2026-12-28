@@ -15,7 +15,7 @@ env:
 - tapOn: ".*Password.*"
 - inputText: ${UAT_PASSWORD}
 - pressKey: Enter
-- assertVisible: ".*PESAN LAPANGAN.*"
+- assertVisible: ".*Pesan lapangan.*"
 - takeScreenshot: results/screenshots/03_01_beranda_setelah_daftar
 - tapOn: "Courts.*"
 - assertVisible: ".*CARI LAPANGAN.*"
@@ -52,5 +52,5 @@ env:
 - assertVisible: ".*TERKONFIRMASI.*"
 - takeScreenshot: results/screenshots/03_05_eticket
 - tapOn: ".*BUAT MATCH RECAP STORY.*"
-- assertVisible: ".*MATCH RECAP // STORY.*"
+- assertVisible: ".*MATCH RECAP.*"
 - takeScreenshot: results/screenshots/03_06_story

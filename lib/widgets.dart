@@ -136,7 +136,7 @@ court.image, fallbackUrl: court.imageUrl,
                     const Spacer(),
                     Text(
                       court.name,
-                      style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                      style: const TextStyle(fontFamily: 'Display', 
                         color: Colors.white,
                         fontSize: 22.4,
                         fontWeight: FontWeight.w800,
@@ -162,14 +162,6 @@ court.image, fallbackUrl: court.imageUrl,
                             overflow: TextOverflow.ellipsis,
                           ),
                         ),
-                        Text(
-                          '•  1.5 km',
-                          style: TextStyle(
-                            color: Colors.white.withValues(alpha: 0.85),
-                            fontSize: 12,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
                       ],
                     ),
                     const SizedBox(height: 12),
@@ -183,7 +175,7 @@ court.image, fallbackUrl: court.imageUrl,
                             children: [
                               Text(
                                 APFormatters.idrCompact(court.pricePerHour),
-                                style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                                style: const TextStyle(fontFamily: 'Display', 
                                   color: Colors.white,
                                   fontSize: 20.7,
                                   fontWeight: FontWeight.w800,
@@ -354,7 +346,7 @@ class CourtRow extends StatelessWidget {
                           court.indoor ? 'INDOOR' : 'OUTDOOR',
                           style: const TextStyle(
                             fontFamily: 'Display',
-                            fontStyle: FontStyle.italic,
+
                             color: APColors.onLime,
                             fontSize: 8.5,
                             fontWeight: FontWeight.w900,
@@ -376,7 +368,7 @@ class CourtRow extends StatelessWidget {
                               court.name,
                               style: TextStyle(
                                 fontFamily: 'Display',
-                                fontStyle: FontStyle.italic,
+
                                 fontSize: 19,
                                 fontWeight: FontWeight.w900,
                                 color: APColors.ink,
@@ -411,21 +403,10 @@ class CourtRow extends StatelessWidget {
                       const SizedBox(height: 3),
                       Row(
                         children: [
-                          Icon(LucideIcons.footprints, size: 12, color: APColors.slate),
+                          Icon(LucideIcons.mapPin, size: 12, color: APColors.slate),
                           const SizedBox(width: 3),
                           Text(
-                            '10 min',
-                            style: TextStyle(
-                              fontFamily: 'Display',
-                              fontStyle: FontStyle.italic,
-                              color: APColors.slate,
-                              fontSize: 11,
-                              fontWeight: FontWeight.w700,
-                            ),
-                          ),
-                          const SizedBox(width: 4),
-                          Text(
-                            '•  ${court.area}',
+                            court.area,
                             style: TextStyle(color: APColors.slate, fontSize: 11.5, fontWeight: FontWeight.w500),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
@@ -451,7 +432,7 @@ class CourtRow extends StatelessWidget {
                                   '${court.rating}',
                                   style: const TextStyle(
                                     fontFamily: 'Display',
-                                    fontStyle: FontStyle.italic,
+
                                     fontSize: 11,
                                     fontWeight: FontWeight.w900,
                                     color: Color(0xFF92400E),
@@ -460,32 +441,13 @@ class CourtRow extends StatelessWidget {
                               ],
                             ),
                           ),
-                          const SizedBox(width: 6),
-                          // Availability slot badge (inspired by Reference 2)
-                          Container(
-                            padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                            decoration: const ShapeDecoration(
-                              color: Color(0xFFE0F2FE),
-                              shape: ChamferBorder(br: 4, tl: 2),
-                            ),
-                            child: Text(
-                              court.indoor ? '8 SLOTS READY' : '4 SLOTS READY',
-                              style: const TextStyle(
-                                fontFamily: 'Display',
-                                fontStyle: FontStyle.italic,
-                                fontSize: 9.5,
-                                fontWeight: FontWeight.w900,
-                                color: Color(0xFF0369A1),
-                                letterSpacing: 0.3,
-                              ),
-                            ),
-                          ),
+                          
                           const Spacer(),
                           Text(
                             APFormatters.idrCompact(court.pricePerHour),
                             style: TextStyle(
                               fontFamily: 'Display',
-                              fontStyle: FontStyle.italic,
+
                               color: APColors.blue,
                               fontSize: 17,
                               fontWeight: FontWeight.w900,
@@ -533,7 +495,7 @@ class AceLogo extends StatelessWidget {
               text: TextSpan(
                 style: TextStyle(
                   fontFamily: 'Display',
-                  fontStyle: FontStyle.italic,
+
                   fontSize: size * 0.65,
                   fontWeight: FontWeight.w900,
                   letterSpacing: -0.4,
@@ -555,7 +517,7 @@ class AceLogo extends StatelessWidget {
                 'PRO',
                 style: TextStyle(
                   fontFamily: 'Display',
-                  fontStyle: FontStyle.italic,
+
                   color: APColors.lime,
                   fontSize: 9.5,
                   fontWeight: FontWeight.w900,
@@ -613,7 +575,7 @@ class SectionHeader extends StatelessWidget {
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontFamily: 'Display',
-                fontStyle: FontStyle.italic,
+
                 fontSize: 21,
                 fontWeight: FontWeight.w900,
                 color: APColors.ink,
@@ -640,7 +602,7 @@ class SectionHeader extends StatelessWidget {
                       action!.toUpperCase(),
                       style: TextStyle(
                         fontFamily: 'Display',
-                        fontStyle: FontStyle.italic,
+
                         color: APColors.blue,
                         fontWeight: FontWeight.w800,
                         fontSize: 11.5,

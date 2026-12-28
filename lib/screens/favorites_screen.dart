@@ -51,7 +51,7 @@ class FavoritesScreen extends StatelessWidget {
                     const SizedBox(height: 16),
                      Text(
                       'BELUM ADA VENUE FAVORIT',
-                      style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                      style: TextStyle(fontFamily: 'Display', 
                         fontSize: 20.7,
                         fontWeight: FontWeight.w800,
                         color: AP.ink,

@@ -105,7 +105,7 @@ class _BookingScreenState extends State<BookingScreen> {
               const SizedBox(height: 18),
               Text(
                 'Beri Ulasan untuk ${widget.court.name}',
-                style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 20.7, fontWeight: FontWeight.w800),
+                style: const TextStyle(fontFamily: 'Display', fontSize: 20.7, fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 14),
               Row(
@@ -196,6 +196,7 @@ class _BookingScreenState extends State<BookingScreen> {
             pinned: true,
             expandedHeight: 230,
             backgroundColor: c.gradient.first,
+            systemOverlayStyle: SystemUiOverlayStyle.light,
             foregroundColor: Colors.white,
             leading: IconButton(
               tooltip: 'Kembali',
@@ -292,7 +293,7 @@ c.image, fallbackUrl: c.imageUrl,
                           _tag(c.indoor ? 'Indoor Court' : 'Outdoor Court'),
                           const SizedBox(height: 10),
                           Text(c.name,
-                              style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                              style: const TextStyle(fontFamily: 'Display', 
                                   color: Colors.white,
                                   fontSize: 29.12,
                                   fontWeight: FontWeight.w800)),
@@ -366,7 +367,7 @@ c.image, fallbackUrl: c.imageUrl,
                               'TENTANG VENUE',
                               style: TextStyle(
                                 fontFamily: 'Display',
-                                fontStyle: FontStyle.italic,
+
                                 fontSize: 17,
                                 fontWeight: FontWeight.w900,
                                 color: APColors.ink,
@@ -390,7 +391,7 @@ c.image, fallbackUrl: c.imageUrl,
                               'FASILITAS LAPANGAN',
                               style: TextStyle(
                                 fontFamily: 'Display',
-                                fontStyle: FontStyle.italic,
+
                                 fontSize: 13,
                                 fontWeight: FontWeight.w900,
                                 color: APColors.ink,
@@ -408,7 +409,7 @@ c.image, fallbackUrl: c.imageUrl,
                                 'READY',
                                 style: TextStyle(
                                   fontFamily: 'Display',
-                                  fontStyle: FontStyle.italic,
+
                                   color: APColors.onLime,
                                   fontSize: 8,
                                   fontWeight: FontWeight.w900,
@@ -496,7 +497,7 @@ c.image, fallbackUrl: c.imageUrl,
                             'SEWA RAKET & BOLA PRO RESMI',
                             style: TextStyle(
                               fontFamily: 'Display',
-                              fontStyle: FontStyle.italic,
+
                               fontSize: 18.5,
                               fontWeight: FontWeight.w900,
                               color: APColors.ink,
@@ -514,7 +515,7 @@ c.image, fallbackUrl: c.imageUrl,
                           'READY DI VENUE',
                           style: TextStyle(
                             fontFamily: 'Display',
-                            fontStyle: FontStyle.italic,
+
                             color: APColors.onLime,
                             fontSize: 8.5,
                             fontWeight: FontWeight.w900,
@@ -597,7 +598,7 @@ c.image, fallbackUrl: c.imageUrl,
                                       item.brand.toUpperCase(),
                                       style: const TextStyle(
                                         fontFamily: 'Display',
-                                        fontStyle: FontStyle.italic,
+
                                         color: Colors.white,
                                         fontSize: 8,
                                         fontWeight: FontWeight.w900,
@@ -609,7 +610,7 @@ c.image, fallbackUrl: c.imageUrl,
                                     '+Rp${item.price}k',
                                     style: TextStyle(
                                       fontFamily: 'Display',
-                                      fontStyle: FontStyle.italic,
+
                                       color: APColors.blue,
                                       fontWeight: FontWeight.w900,
                                       fontSize: 12,
@@ -622,7 +623,7 @@ c.image, fallbackUrl: c.imageUrl,
                                 item.name,
                                 style: TextStyle(
                                   fontFamily: 'Display',
-                                  fontStyle: FontStyle.italic,
+
                                   fontWeight: FontWeight.w900,
                                   fontSize: 12.5,
                                   color: APColors.ink,
@@ -648,7 +649,7 @@ c.image, fallbackUrl: c.imageUrl,
 
                   const Text('PILIH TANGGAL',
                       style:
-                          TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 20.7, fontWeight: FontWeight.w800)),
+                          TextStyle(fontFamily: 'Display', fontSize: 20.7, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 12),
                   SizedBox(
                     height: 76,
@@ -664,7 +665,7 @@ c.image, fallbackUrl: c.imageUrl,
 
                   const Text('PILIH DURASI MAIN',
                       style:
-                          TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 20.7, fontWeight: FontWeight.w800)),
+                          TextStyle(fontFamily: 'Display', fontSize: 20.7, fontWeight: FontWeight.w800)),
                   const SizedBox(height: 12),
                   _durationPicker(),
 
@@ -674,7 +675,7 @@ c.image, fallbackUrl: c.imageUrl,
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       const Text('PILIH JAM MAIN',
-                          style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                          style: TextStyle(fontFamily: 'Display', 
                               fontSize: 20.7, fontWeight: FontWeight.w800)),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
@@ -762,7 +763,7 @@ c.image, fallbackUrl: c.imageUrl,
                       Row(
                         children: [
                           const Text('ULASAN PEMAIN',
-                              style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                              style: TextStyle(fontFamily: 'Display', 
                                   fontSize: 20.7, fontWeight: FontWeight.w800)),
                           const SizedBox(width: 8),
                           const Icon(LucideIcons.star,
@@ -857,7 +858,7 @@ c.image, fallbackUrl: c.imageUrl,
                     r.userName.isNotEmpty ? r.userName[0].toUpperCase() : 'P',
                     style: const TextStyle(
                       fontFamily: 'Display',
-                      fontStyle: FontStyle.italic,
+
                       fontWeight: FontWeight.w900,
                       color: Colors.white,
                       fontSize: 16,
@@ -876,7 +877,7 @@ c.image, fallbackUrl: c.imageUrl,
                           r.userName,
                           style: TextStyle(
                             fontFamily: 'Display',
-                            fontStyle: FontStyle.italic,
+
                             fontWeight: FontWeight.w900,
                             fontSize: 15,
                             color: APColors.ink,
@@ -894,7 +895,7 @@ c.image, fallbackUrl: c.imageUrl,
                             'VERIFIED',
                             style: TextStyle(
                               fontFamily: 'Display',
-                              fontStyle: FontStyle.italic,
+
                               fontSize: 8,
                               fontWeight: FontWeight.w900,
                               color: APColors.onLime,
@@ -908,7 +909,7 @@ c.image, fallbackUrl: c.imageUrl,
                       '${r.skillLevel.toUpperCase()} • ${r.date}',
                       style: TextStyle(
                         fontFamily: 'Display',
-                        fontStyle: FontStyle.italic,
+
                         color: AP.slate,
                         fontSize: 10.5,
                         fontWeight: FontWeight.w700,
@@ -933,7 +934,7 @@ c.image, fallbackUrl: c.imageUrl,
                       '${r.rating}',
                       style: const TextStyle(
                         fontFamily: 'Display',
-                        fontStyle: FontStyle.italic,
+
                         fontWeight: FontWeight.w900,
                         fontSize: 13,
                         color: Color(0xFF92400E),
@@ -1018,7 +1019,7 @@ c.image, fallbackUrl: c.imageUrl,
               DateFormat('EEE').format(d).toUpperCase(),
               style: TextStyle(
                 fontFamily: 'Display',
-                fontStyle: FontStyle.italic,
+
                 color: selected ? APColors.onLime : AP.slate,
                 fontSize: 11,
                 fontWeight: FontWeight.w900,
@@ -1030,7 +1031,7 @@ c.image, fallbackUrl: c.imageUrl,
               '${d.day}',
               style: TextStyle(
                 fontFamily: 'Display',
-                fontStyle: FontStyle.italic,
+
                 color: selected ? APColors.onLime : AP.ink,
                 fontSize: 22,
                 fontWeight: FontWeight.w900,
@@ -1068,7 +1069,7 @@ c.image, fallbackUrl: c.imageUrl,
           title.toUpperCase(),
           style: TextStyle(
             fontFamily: 'Display',
-            fontStyle: FontStyle.italic,
+
             fontSize: 14.5,
             fontWeight: FontWeight.w900,
             color: AP.ink,
@@ -1087,7 +1088,7 @@ c.image, fallbackUrl: c.imageUrl,
               'PEAK HOURS',
               style: TextStyle(
                 fontFamily: 'Display',
-                fontStyle: FontStyle.italic,
+
                 color: Color(0xFF92400E),
                 fontSize: 9,
                 fontWeight: FontWeight.w900,
@@ -1100,7 +1101,7 @@ c.image, fallbackUrl: c.imageUrl,
           range,
           style: TextStyle(
             fontFamily: 'Display',
-            fontStyle: FontStyle.italic,
+
             color: AP.slate,
             fontSize: 11.5,
             fontWeight: FontWeight.w700,
@@ -1167,7 +1168,7 @@ c.image, fallbackUrl: c.imageUrl,
               slot,
               style: TextStyle(
                 fontFamily: 'Display',
-                fontStyle: FontStyle.italic,
+
                 color: taken
                     ? AP.slate
                     : (selected ? Colors.white : AP.ink),
@@ -1301,7 +1302,7 @@ c.image, fallbackUrl: c.imageUrl,
                       'STANDAR FIP INTERNASIONAL',
                       style: TextStyle(
                         fontFamily: 'Display',
-                        fontStyle: FontStyle.italic,
+
                         color: APColors.onLime,
                         fontSize: 10,
                         fontWeight: FontWeight.w900,
@@ -1334,7 +1335,7 @@ c.image, fallbackUrl: c.imageUrl,
                       'INSPEKSI GRADE A',
                       style: TextStyle(
                         fontFamily: 'Display',
-                        fontStyle: FontStyle.italic,
+
                         color: APColors.blue,
                         fontWeight: FontWeight.w900,
                         fontSize: 10,
@@ -1371,7 +1372,7 @@ c.image, fallbackUrl: c.imageUrl,
                 'VISUALISASI SPESIFIKASI LAPANGAN',
                 style: TextStyle(
                   fontFamily: 'Display',
-                  fontStyle: FontStyle.italic,
+
                   fontSize: 17,
                   fontWeight: FontWeight.w900,
                   color: APColors.ink,
@@ -1549,7 +1550,7 @@ c.image, fallbackUrl: c.imageUrl,
                           current['title'] as String,
                           style: const TextStyle(
                             fontFamily: 'Display',
-                            fontStyle: FontStyle.italic,
+
                             color: APColors.lime,
                             fontSize: 11,
                             fontWeight: FontWeight.w900,
@@ -1621,7 +1622,7 @@ c.image, fallbackUrl: c.imageUrl,
                             current['title'] as String,
                             style: TextStyle(
                               fontFamily: 'Display',
-                              fontStyle: FontStyle.italic,
+
                               fontWeight: FontWeight.w900,
                               fontSize: 13.5,
                               color: APColors.ink,
@@ -1638,7 +1639,7 @@ c.image, fallbackUrl: c.imageUrl,
                               current['badge'] as String,
                               style: const TextStyle(
                                 fontFamily: 'Display',
-                                fontStyle: FontStyle.italic,
+
                                 fontSize: 8.5,
                                 fontWeight: FontWeight.w900,
                                 color: APColors.onLime,
@@ -1700,7 +1701,7 @@ c.image, fallbackUrl: c.imageUrl,
                 label,
                 style: TextStyle(
                   fontFamily: 'Display',
-                  fontStyle: FontStyle.italic,
+
                   fontSize: 10,
                   fontWeight: sel ? FontWeight.w900 : FontWeight.w700,
                   color: sel ? Colors.white : AP.ink,
@@ -1741,10 +1742,10 @@ c.image, fallbackUrl: c.imageUrl,
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                'TOTAL // $_selectedDurationMinutes MIN',
+                'TOTAL $_selectedDurationMinutes MIN',
                 style: const TextStyle(
                   fontFamily: 'Display',
-                  fontStyle: FontStyle.italic,
+
                   color: Color(0xFF8A99AD),
                   fontSize: 10,
                   fontWeight: FontWeight.w800,
@@ -1760,7 +1761,7 @@ c.image, fallbackUrl: c.imageUrl,
                     'Rp${_calculatedPrice}k',
                     style: const TextStyle(
                       fontFamily: 'Display',
-                      fontStyle: FontStyle.italic,
+
                       fontSize: 24,
                       fontWeight: FontWeight.w900,
                       color: APColors.lime,
@@ -1772,7 +1773,7 @@ c.image, fallbackUrl: c.imageUrl,
                     '/ MATCH',
                     style: TextStyle(
                       fontFamily: 'Display',
-                      fontStyle: FontStyle.italic,
+
                       color: Colors.white54,
                       fontSize: 9.5,
                       fontWeight: FontWeight.w800,
@@ -1801,7 +1802,7 @@ c.image, fallbackUrl: c.imageUrl,
                           'LANJUT KONFIRMASI',
                           style: TextStyle(
                             fontFamily: 'Display',
-                            fontStyle: FontStyle.italic,
+
                             fontSize: 14.5,
                             fontWeight: FontWeight.w900,
                             letterSpacing: 0.4,
@@ -1824,7 +1825,7 @@ c.image, fallbackUrl: c.imageUrl,
                           'PILIH JAM MAIN',
                           style: TextStyle(
                             fontFamily: 'Display',
-                            fontStyle: FontStyle.italic,
+
                             fontSize: 14,
                             fontWeight: FontWeight.w900,
                             letterSpacing: 0.3,

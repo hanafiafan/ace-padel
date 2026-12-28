@@ -112,7 +112,7 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
                     children: [
                       Text(
                         'PEMBAYARAN AMAN & TRANSPARAN',
-                        style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                        style: TextStyle(fontFamily: 'Display', 
                           color: Colors.white,
                           fontSize: 18.4,
                           fontWeight: FontWeight.w800,
@@ -134,7 +134,7 @@ class _PaymentMethodsScreenState extends State<PaymentMethodsScreen> {
 
           const Text(
             'METODE PEMBAYARAN TERSEDIA',
-            style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 20.7, fontWeight: FontWeight.w800),
+            style: TextStyle(fontFamily: 'Display', fontSize: 20.7, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 12),
 

@@ -69,14 +69,15 @@ class _MatchStoryShareScreenState extends State<MatchStoryShareScreen> {
         backgroundColor: const Color(0xFF060919),
         appBar: AppBar(
           backgroundColor: Colors.transparent,
+          systemOverlayStyle: SystemUiOverlayStyle.light,
           elevation: 0,
           foregroundColor: Colors.white,
           leading: const BackButton(color: Colors.white),
           title: const Text(
-            'MATCH RECAP // STORY',
+            'MATCH RECAP',
             style: TextStyle(
               fontFamily: 'Display',
-              fontStyle: FontStyle.italic,
+
               fontSize: 18,
               fontWeight: FontWeight.w900,
               letterSpacing: 0.5,
@@ -200,10 +201,10 @@ class _MatchStoryShareScreenState extends State<MatchStoryShareScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      'ACE PADEL // TOUR',
+                                      'ACE PADEL',
                                       style: TextStyle(
                                         fontFamily: 'Display',
-                                        fontStyle: FontStyle.italic,
+
                                         fontSize: 10,
                                         fontWeight: FontWeight.w900,
                                         color: Colors.white70,
@@ -214,7 +215,7 @@ class _MatchStoryShareScreenState extends State<MatchStoryShareScreen> {
                                       'OFFICIAL MATCH RECAP',
                                       style: TextStyle(
                                         fontFamily: 'Display',
-                                        fontStyle: FontStyle.italic,
+
                                         fontSize: 9,
                                         fontWeight: FontWeight.w800,
                                         color: APColors.lime,
@@ -234,7 +235,7 @@ class _MatchStoryShareScreenState extends State<MatchStoryShareScreen> {
                                     _won ? 'VICTORY' : 'GOOD GAME',
                                     style: const TextStyle(
                                       fontFamily: 'Display',
-                                      fontStyle: FontStyle.italic,
+
                                       fontSize: 9,
                                       fontWeight: FontWeight.w900,
                                       color: APColors.onLime,
@@ -252,7 +253,7 @@ class _MatchStoryShareScreenState extends State<MatchStoryShareScreen> {
                               court.name.toUpperCase(),
                               style: const TextStyle(
                                 fontFamily: 'Display',
-                                fontStyle: FontStyle.italic,
+
                                 fontSize: 21,
                                 fontWeight: FontWeight.w900,
                                 color: Colors.white,
@@ -296,7 +297,7 @@ class _MatchStoryShareScreenState extends State<MatchStoryShareScreen> {
                                         'SKOR MATCH',
                                         style: TextStyle(
                                           fontFamily: 'Display',
-                                          fontStyle: FontStyle.italic,
+
                                           fontSize: 9,
                                           fontWeight: FontWeight.w800,
                                           color: Colors.white54,
@@ -306,7 +307,7 @@ class _MatchStoryShareScreenState extends State<MatchStoryShareScreen> {
                                         _won ? 'MENANG' : 'KALAH',
                                         style: const TextStyle(
                                           fontFamily: 'Display',
-                                          fontStyle: FontStyle.italic,
+
                                           fontSize: 16,
                                           fontWeight: FontWeight.w900,
                                           color: APColors.lime,
@@ -318,7 +319,7 @@ class _MatchStoryShareScreenState extends State<MatchStoryShareScreen> {
                                     _scoreCtl.text.trim(),
                                     style: const TextStyle(
                                       fontFamily: 'Display',
-                                      fontStyle: FontStyle.italic,
+
                                       fontSize: 14,
                                       fontWeight: FontWeight.w900,
                                       color: Colors.white,
@@ -386,10 +387,10 @@ class _MatchStoryShareScreenState extends State<MatchStoryShareScreen> {
                                 ),
                                 const SizedBox(width: 5),
                                 const Text(
-                                  'MATCH RECAP // ACE PADEL',
+                                  'MATCH RECAP • ACE PADEL',
                                   style: TextStyle(
                                     fontFamily: 'Display',
-                                    fontStyle: FontStyle.italic,
+
                                     fontSize: 8.5,
                                     fontWeight: FontWeight.w800,
                                     color: Colors.white54,
@@ -401,7 +402,7 @@ class _MatchStoryShareScreenState extends State<MatchStoryShareScreen> {
                                   'acepadel.app',
                                   style: TextStyle(
                                     fontFamily: 'Display',
-                                    fontStyle: FontStyle.italic,
+
                                     fontSize: 8.5,
                                     fontWeight: FontWeight.w900,
                                     color: APColors.lime,
@@ -438,7 +439,7 @@ class _MatchStoryShareScreenState extends State<MatchStoryShareScreen> {
                     'KUSTOMISASI TEMPLATE RECAP',
                     style: TextStyle(
                       fontFamily: 'Display',
-                      fontStyle: FontStyle.italic,
+
                       fontSize: 14,
                       fontWeight: FontWeight.w900,
                       color: Colors.white,
@@ -553,7 +554,7 @@ class _MatchStoryShareScreenState extends State<MatchStoryShareScreen> {
                   'BAGIKAN KE INSTAGRAM STORY & WA',
                   style: TextStyle(
                     fontFamily: 'Display',
-                    fontStyle: FontStyle.italic,
+
                     fontSize: 14,
                     fontWeight: FontWeight.w900,
                     letterSpacing: 0.4,
@@ -604,7 +605,7 @@ class _MatchStoryShareScreenState extends State<MatchStoryShareScreen> {
                   overflow: TextOverflow.ellipsis,
                   style: const TextStyle(
                     fontFamily: 'Display',
-                    fontStyle: FontStyle.italic,
+
                     fontSize: 7.5,
                     fontWeight: FontWeight.w800,
                     color: Colors.white54,
@@ -622,7 +623,7 @@ class _MatchStoryShareScreenState extends State<MatchStoryShareScreen> {
                   badge,
                   style: const TextStyle(
                     fontFamily: 'Display',
-                    fontStyle: FontStyle.italic,
+
                     fontSize: 7.5,
                     fontWeight: FontWeight.w900,
                     color: Color(0xFF070B1F),
@@ -636,7 +637,7 @@ class _MatchStoryShareScreenState extends State<MatchStoryShareScreen> {
             value,
             style: TextStyle(
               fontFamily: 'Display',
-              fontStyle: FontStyle.italic,
+
               fontSize: 18,
               fontWeight: FontWeight.w900,
               color: textColor,

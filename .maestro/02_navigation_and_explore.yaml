@@ -21,4 +21,4 @@ appId: dev.hellens.ace_padel
 - assertVisible: ".*PROFIL SAYA.*"
 - assertVisible: ".*YOUR MOMENTUM.*"
 - tapOn: ".*Home.*Tab.*"
-- assertVisible: ".*Padel Action Now.*"
+- assertVisible: ".*SIAP MAIN.*"

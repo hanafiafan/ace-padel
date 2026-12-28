@@ -197,7 +197,7 @@ class _RootNavState extends State<RootNav> {
                       final selected = states.contains(WidgetState.selected);
                       return TextStyle(
                         fontFamily: 'Display',
-                        fontStyle: FontStyle.italic,
+
                         color: selected ? APColors.lime : Colors.white60,
                         fontSize: 11.5,
                         fontWeight: FontWeight.w800,

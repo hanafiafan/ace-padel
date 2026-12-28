@@ -63,7 +63,7 @@ class HelpScreen extends StatelessWidget {
               children: [
                 const Text(
                   'BUTUH BANTUAN LANGSUNG?',
-                  style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                  style: TextStyle(fontFamily: 'Display', 
                     color: Colors.white,
                     fontSize: 20.7,
                     fontWeight: FontWeight.w800,
@@ -111,7 +111,7 @@ class HelpScreen extends StatelessWidget {
 
           const Text(
             'PERTANYAAN SERING DIAJUKAN (FAQ)',
-            style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, fontSize: 20.7, fontWeight: FontWeight.w800),
+            style: TextStyle(fontFamily: 'Display', fontSize: 20.7, fontWeight: FontWeight.w800),
           ),
           const SizedBox(height: 14),
 

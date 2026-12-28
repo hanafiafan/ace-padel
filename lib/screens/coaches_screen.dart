@@ -119,7 +119,7 @@ class _CoachesScreenState extends State<CoachesScreen> {
                     child: coach.image.isEmpty
                         ? Text(
                             coach.name.split(' ').map((e) => e[0]).take(2).join(),
-                            style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                            style: const TextStyle(fontFamily: 'Display', 
                               color: Colors.white,
                               fontWeight: FontWeight.w800,
                               fontSize: 18.4,
@@ -134,7 +134,7 @@ class _CoachesScreenState extends State<CoachesScreen> {
                       children: [
                         Text(
                           'Private Coaching: ${coach.name}',
-                          style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                          style: const TextStyle(fontFamily: 'Display', 
                               fontSize: 18.4, fontWeight: FontWeight.w800),
                         ),
                         const SizedBox(height: 2),
@@ -272,7 +272,7 @@ class _CoachesScreenState extends State<CoachesScreen> {
                     ),
                     Text(
                       'Rp${coach.ratePerHour}k',
-                      style:  TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                      style:  TextStyle(fontFamily: 'Display', 
                         fontSize: 20.7,
                         fontWeight: FontWeight.w800,
                         color: AP.blue,
@@ -342,7 +342,7 @@ class _CoachesScreenState extends State<CoachesScreen> {
               'Pelatih & Coaching Padel',
               style: TextStyle(
                 fontFamily: 'Display',
-                fontStyle: FontStyle.italic,
+
                 fontWeight: FontWeight.w900,
                 fontSize: 21,
                 color: AP.ink,
@@ -397,7 +397,7 @@ class _CoachesScreenState extends State<CoachesScreen> {
                 const SizedBox(height: 12),
                 const Text(
                   'TINGKATKAN LEVEL PERMAINAN ANDA',
-                  style: TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                  style: TextStyle(fontFamily: 'Display', 
                     color: Colors.white,
                     fontSize: 20.7,
                     fontWeight: FontWeight.w800,
@@ -553,7 +553,7 @@ class _CoachCard extends StatelessWidget {
                 child: coach.image.isEmpty
                     ? Text(
                         coach.name.split(' ').map((e) => e[0]).take(2).join(),
-                        style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                        style: const TextStyle(fontFamily: 'Display', 
                           color: Colors.white,
                           fontWeight: FontWeight.w800,
                           fontSize: 20.7,
@@ -571,7 +571,7 @@ class _CoachCard extends StatelessWidget {
                         Flexible(
                           child: Text(
                             coach.name,
-                            style: const TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                            style: const TextStyle(fontFamily: 'Display', 
                               fontSize: 18.4,
                               fontWeight: FontWeight.w800,
                             ),
@@ -667,7 +667,7 @@ class _CoachCard extends StatelessWidget {
                       style: TextStyle(color: AP.slate, fontSize: 11)),
                   Text(
                     'Rp${coach.ratePerHour}k',
-                    style:  TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
+                    style:  TextStyle(fontFamily: 'Display', 
                       fontSize: 19.55,
                       fontWeight: FontWeight.w800,
                       color: AP.blue,
