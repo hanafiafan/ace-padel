@@ -1,3 +1,4 @@
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter/foundation.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_messaging/firebase_messaging.dart';
@@ -112,6 +113,7 @@ class NotificationService {
     required String date,
     required String slot,
   }) async {
+    if ((await SharedPreferences.getInstance()).getBool('notif_reminder') == false) return;
     DateTime start;
     try {
       final d = date.split('-').map(int.parse).toList();

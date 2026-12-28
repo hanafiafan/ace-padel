@@ -1,7 +1,7 @@
 # Ace Padel 🎾
 
 Aplikasi Reservasi & Ekosistem Padel Modern Full-Stack (Flutter Mobile App + Node.js Backend REST API).
-Didesain dengan palet warna premium: Royal Blue (`#2334DB`), Dark Blue (`#151C4E`), Lime Accent (`#C7F23C`), Slate (`#6B7291`), dan Cloud Canvas (`#F2F4FB`).
+Didesain dengan palet warna premium: satu tema terang mengikuti identitas hellens: Biru (`#1B46E4`), Navy (`#07104A`), Lime (`#B8FF12`), Slate (`#59607C`), dan Cloud (`#EEF1F8`), huruf Plus Jakarta Sans + Damion. Rincian di [`docs/DESIGN.md`](docs/DESIGN.md).
 
 ---
 
@@ -44,7 +44,7 @@ Pembayaran online (QRIS / Virtual Account) diproses oleh DOKU Checkout; status d
 - Fitur *Buat Slot Mabar Sendiri* untuk mengundang pemain komunitas padel lainnya.
 
 ### 7. Portal Mitra Lapangan (Venue Owner Dashboard)
-- **Pemindai & Validasi QR Tiket Masuk**: Check-in pemain otomatis via backend API.
+- **Validasi Tiket Masuk**: Check-in pemain lewat kode booking di e-ticket via backend API.
 - **Manajemen Jadwal Slot**: Blokir slot untuk perawatan/maintenance lapangan dan buka kembali.
 - **Laporan & Statistik Pendapatan**: Monitoring okupansi dan revenue harian/bulanan.
 
@@ -56,7 +56,7 @@ Pembayaran online (QRIS / Virtual Account) diproses oleh DOKU Checkout; status d
 ace-padel/
 ├── lib/
 │   ├── main.dart               # Entrypoint aplikasi + Root Bottom Navigation (5 tab)
-│   ├── theme.dart              # Sistem tema, tipografi, dan token warna (AP)
+│   ├── core/                   # Tema tunggal (theme/app_theme.dart) dan komponen (widgets/app_kit.dart)
 │   ├── data.dart               # Data model Court, Booking, Player, Coach, Add-On, Match
 │   ├── store.dart              # State management: BookingStore, FriendStore, MatchStore, UserStore
 │   ├── widgets.dart            # Komponen UI umum (AceLogo, FeaturedCard, CourtRow, SectionHeader)

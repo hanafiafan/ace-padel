@@ -15,7 +15,7 @@ env:
 - tapOn: ".*Password.*"
 - inputText: ${UAT_PASSWORD}
 - pressKey: Enter
-- assertVisible: ".*PESAN LAPANGAN.*"
+- assertVisible: ".*Pesan lapangan.*"
 - takeScreenshot: results/screenshots/03_01_beranda_setelah_daftar
 - tapOn: "Courts.*"
 - assertVisible: ".*CARI LAPANGAN.*"
@@ -41,7 +41,7 @@ env:
 - takeScreenshot: results/screenshots/03_02_slot_dipilih
 - tapOn: ".*LANJUT KONFIRMASI.*"
 - assertVisible: ".*Konfirmasi Reservasi.*"
-- assertVisible: ".*PRO RENTAL GEAR.*"
+- assertVisible: ".*Sewa perlengkapan.*"
 - tapOn: ".*BOLA RESMI \\(3\\).*"
 - takeScreenshot: results/screenshots/03_03_konfirmasi_gear
 - tapOn: ".*KONFIRMASI BOOKING SEKARANG.*"
@@ -52,5 +52,5 @@ env:
 - assertVisible: ".*TERKONFIRMASI.*"
 - takeScreenshot: results/screenshots/03_05_eticket
 - tapOn: ".*BUAT MATCH RECAP STORY.*"
-- assertVisible: ".*MATCH RECAP // STORY.*"
+- assertVisible: ".*MATCH RECAP.*"
 - takeScreenshot: results/screenshots/03_06_story

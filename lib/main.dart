@@ -3,12 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'core/widgets/ap_decor.dart';
-import 'core/widgets/ap_shape.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:intl/intl.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'core/theme/app_theme.dart';
-import 'core/theme/theme_controller.dart';
 import 'core/utils/haptics.dart';
 import 'core/widgets/responsive_container.dart';
 import 'core/utils/ui.dart';
@@ -26,7 +24,6 @@ final tabIndex = ValueNotifier<int>(0);
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await ThemeController.instance.load();
   try {
     APHaptics.enabled = (await SharedPreferences.getInstance()).getBool('haptics') ?? true;
   } catch (_) {}
@@ -50,7 +47,6 @@ class _AcePadelAppState extends State<AcePadelApp> with WidgetsBindingObserver {
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    ThemeController.instance.addListener(_onTheme);
     CatalogStore.instance.addListener(_onCatalog);
   }
 
@@ -71,42 +67,22 @@ class _AcePadelAppState extends State<AcePadelApp> with WidgetsBindingObserver {
   @override
   void dispose() {
     WidgetsBinding.instance.removeObserver(this);
-    ThemeController.instance.removeListener(_onTheme);
     CatalogStore.instance.removeListener(_onCatalog);
     super.dispose();
   }
 
-  // Tema sistem berubah saat mode "Ikuti sistem".
-  @override
-  void didChangePlatformBrightness() {
-    if (ThemeController.instance.mode == ThemeMode.system) _onTheme();
-  }
-
-  void _onTheme() {
-    setState(() {});
-    WidgetsBinding.instance.addPostFrameCallback((_) => apRebuildAll());
-  }
-
   @override
   Widget build(BuildContext context) {
-    final mode = ThemeController.instance.mode;
-    final sysDark = WidgetsBinding.instance.platformDispatcher.platformBrightness == Brightness.dark;
-    final dark = mode == ThemeMode.dark || (mode == ThemeMode.system && sysDark);
-    final theme = buildAceTheme(dark ? Brightness.dark : Brightness.light);
     return MaterialApp(
       title: 'Ace Padel',
       debugShowCheckedModeBanner: false,
       scaffoldMessengerKey: messengerKey,
-      theme: theme,
-      darkTheme: theme,
-      themeMode: dark ? ThemeMode.dark : ThemeMode.light,
+      theme: buildAceTheme(),
       builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle(
+        value: SystemUiOverlayStyle.dark.copyWith(
           statusBarColor: Colors.transparent,
-          statusBarIconBrightness: dark ? Brightness.light : Brightness.dark,
-          statusBarBrightness: dark ? Brightness.dark : Brightness.light,
-          systemNavigationBarColor: Colors.transparent,
-          systemNavigationBarIconBrightness: dark ? Brightness.light : Brightness.dark,
+          systemNavigationBarColor: APColors.navy,
+          systemNavigationBarIconBrightness: Brightness.light,
         ),
         child: child ?? const SizedBox.shrink(),
       ),
@@ -116,9 +92,7 @@ class _AcePadelAppState extends State<AcePadelApp> with WidgetsBindingObserver {
           if (UserStore.instance.restoring) {
             return const Scaffold(body: Center(child: CircularProgressIndicator()));
           }
-          if (!UserStore.instance.canBrowse) {
-            return const LoginScreen();
-          }
+          if (!UserStore.instance.canBrowse) return const LoginScreen();
           return const RootNav();
         },
       ),
@@ -160,122 +134,33 @@ class _RootNavState extends State<RootNav> {
   Widget build(BuildContext context) {
     final index = tabIndex.value;
     return ResponsiveContainer(
-      child: SportyCourtBackdrop(
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          body: IndexedStack(index: index, children: _pages),
-          bottomNavigationBar: AnimatedBuilder(
+      child: Scaffold(
+        body: IndexedStack(index: index, children: _pages),
+        bottomNavigationBar: AnimatedBuilder(
           animation: BookingStore.instance,
           builder: (context, _) {
-            final activeCount = BookingStore.instance.activeBookings.length;
-            return Padding(
-              padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-              child: Container(
-                decoration: ShapeDecoration(
-                  color: const Color(0xFF070B1F),
-                  shape: const ChamferBorder(
-                    br: 20,
-                    tl: 20,
-                    side: BorderSide(color: Color(0xFF1B2B50), width: 1.2),
-                  ),
-                  shadows: [
-                    BoxShadow(
-                      color: Colors.black.withValues(alpha: 0.4),
-                      blurRadius: 20,
-                      offset: const Offset(0, 6),
-                    ),
-                  ],
-                ),
-                child: SafeArea(
-                  top: false,
-                  child: NavigationBarTheme(
-                    data: NavigationBarThemeData(
-                      backgroundColor: Colors.transparent,
-                      indicatorColor: APColors.lime,
-                      indicatorShape: const ChamferBorder(br: 12, tl: 6),
-                    labelTextStyle: WidgetStateProperty.resolveWith((states) {
-                      final selected = states.contains(WidgetState.selected);
-                      return TextStyle(
-                        fontFamily: 'Display',
-                        fontStyle: FontStyle.italic,
-                        color: selected ? APColors.lime : Colors.white60,
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: 0.6,
-                      );
-                    }),
-                    iconTheme: WidgetStateProperty.resolveWith((states) {
-                      final selected = states.contains(WidgetState.selected);
-                      return IconThemeData(
-                        color: selected ? APColors.onLime : Colors.white70,
-                        size: 23,
-                      );
-                    }),
-                  ),
-                  child: NavigationBar(
-                    height: 68,
-                    backgroundColor: Colors.transparent,
-                    selectedIndex: index,
-                    onDestinationSelected: (i) {
-                      APHaptics.light();
-                      tabIndex.value = i;
-                    },
-                    destinations: [
-                      const NavigationDestination(
-                        icon: Icon(LucideIcons.house),
-                        selectedIcon: Icon(LucideIcons.house),
-                        label: 'Home',
-                      ),
-                      const NavigationDestination(
-                        icon: APRacketIcon(),
-                        selectedIcon: APRacketIcon(),
-                        label: 'Courts',
-                      ),
-                      const NavigationDestination(
-                        icon: Icon(LucideIcons.trophy),
-                        selectedIcon: Icon(LucideIcons.trophy),
-                        label: 'Ranking',
-                      ),
-                      NavigationDestination(
-                        icon: activeCount > 0
-                            ? Badge(
-                                label: Text(
-                                  '$activeCount',
-                                  style: const TextStyle(fontWeight: FontWeight.w900),
-                                ),
-                                backgroundColor: APColors.lime,
-                                textColor: APColors.onLime,
-                                child: const Icon(LucideIcons.calendar),
-                              )
-                            : const Icon(LucideIcons.calendar),
-                        selectedIcon: activeCount > 0
-                            ? Badge(
-                                label: Text(
-                                  '$activeCount',
-                                  style: const TextStyle(fontWeight: FontWeight.w900),
-                                ),
-                                backgroundColor: APColors.lime,
-                                textColor: APColors.onLime,
-                                child: const Icon(LucideIcons.calendar),
-                              )
-                            : const Icon(LucideIcons.calendar),
-                        label: 'Bookings',
-                      ),
-                      const NavigationDestination(
-                        icon: Icon(LucideIcons.userRound),
-                        selectedIcon: Icon(LucideIcons.userRound),
-                        label: 'Profile',
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          );
-        },
+            final count = BookingStore.instance.activeBookings.length;
+            const calendar = Icon(LucideIcons.calendar);
+            final bookings = count > 0
+                ? Badge(label: Text('$count'), backgroundColor: APColors.lime, textColor: APColors.onLime, child: calendar)
+                : calendar;
+            return NavigationBar(
+              selectedIndex: index,
+              onDestinationSelected: (i) {
+                APHaptics.light();
+                tabIndex.value = i;
+              },
+              destinations: [
+                const NavigationDestination(icon: Icon(LucideIcons.house), label: 'Home'),
+                const NavigationDestination(icon: APRacketIcon(), label: 'Courts'),
+                const NavigationDestination(icon: Icon(LucideIcons.trophy), label: 'Ranking'),
+                NavigationDestination(icon: bookings, label: 'Bookings'),
+                const NavigationDestination(icon: Icon(LucideIcons.userRound), label: 'Profile'),
+              ],
+            );
+          },
+        ),
       ),
-      ),
-    ),
-  );
-}
+    );
+  }
 }

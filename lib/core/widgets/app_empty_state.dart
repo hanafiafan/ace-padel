@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../theme/app_theme.dart';
 import 'app_button.dart';
-import 'ap_banners.dart';
 
 class AppEmptyState extends StatelessWidget {
   final IconData icon;
@@ -9,6 +8,7 @@ class AppEmptyState extends StatelessWidget {
   final String message;
   final String? actionLabel;
   final VoidCallback? onAction;
+  final String art;
 
   const AppEmptyState({
     super.key,
@@ -17,6 +17,7 @@ class AppEmptyState extends StatelessWidget {
     required this.message,
     this.actionLabel,
     this.onAction,
+    this.art = 'assets/art/obj_raket.webp',
   });
 
   @override
@@ -27,38 +28,18 @@ class AppEmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(14),
-              child: const SizedBox(
-                width: 220,
-                height: 130,
-                child: APPhoto(
-                  asset: 'assets/images/court1.jpg',
-                  alignment: Alignment(0, .55),
-                  scrim: .25,
-                ),
-              ),
-            ),
+            Image.asset(art, width: 240, height: 200, fit: BoxFit.contain, excludeFromSemantics: true),
             const SizedBox(height: 20),
             Text(
               title,
               textAlign: TextAlign.center,
-              style:  TextStyle(fontFamily: 'Display', fontStyle: FontStyle.italic, 
-                fontSize: 20.7,
-                fontWeight: FontWeight.w800,
-                color: APColors.ink,
-                letterSpacing: -0.3,
-              ),
+              style: APText.section,
             ),
             const SizedBox(height: 8),
             Text(
               message,
               textAlign: TextAlign.center,
-              style:  TextStyle(
-                fontSize: 14,
-                color: APColors.slate,
-                height: 1.45,
-              ),
+              style: APText.muted,
             ),
             if (actionLabel != null && onAction != null) ...[
               const SizedBox(height: 24),
