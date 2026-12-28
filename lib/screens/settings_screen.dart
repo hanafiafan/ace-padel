@@ -1,3 +1,4 @@
+import '../core/utils/launch.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
@@ -117,6 +118,39 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  Future<void> _showBlocked() async {
+    try {
+      final users = await BlockStore.list();
+      if (!mounted) return;
+      await showModalBottomSheet(
+        context: context,
+        isScrollControlled: true,
+        builder: (ctx) => APSheet(title: 'Pengguna diblokir', children: [
+          if (users.isEmpty) const Text('Belum ada pengguna yang diblokir.', style: APText.muted),
+          for (final u in users)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(u.name, style: APText.title),
+              trailing: TextButton(
+                onPressed: () async {
+                  Navigator.pop(ctx);
+                  try {
+                    await BlockStore.unblock(u.id);
+                    if (mounted) showInfo(context, 'Blokir ${u.name} dibuka.');
+                  } on ApiException catch (e) {
+                    if (mounted) showError(context, e);
+                  }
+                },
+                child: const Text('Buka blokir'),
+              ),
+            ),
+        ]),
+      );
+    } on ApiException catch (e) {
+      if (mounted) showError(context, e);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return ResponsiveContainer(
@@ -142,6 +176,19 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 subtitle: 'Salin data profil & statistik (JSON) ke clipboard',
                 trailing: const Icon(LucideIcons.download, size: 18, color: APColors.slate),
                 onTap: _exportData,
+              ),
+              if (UserStore.instance.isLoggedIn)
+                APMenuTile(
+                  icon: LucideIcons.ban,
+                  title: 'Pengguna diblokir',
+                  subtitle: 'Lihat dan buka blokir',
+                  onTap: _showBlocked,
+                ),
+              APMenuTile(
+                icon: LucideIcons.userX,
+                title: 'Hapus akun',
+                subtitle: 'Ajukan penghapusan akun dan data pribadi',
+                onTap: () => APLaunch.open(context, Uri.parse('https://acepadel.hellens.dev/privacy.html#penghapusan')),
               ),
             ]),
             const SizedBox(height: 12),

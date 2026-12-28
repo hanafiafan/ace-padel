@@ -122,6 +122,10 @@ r.get('/bookings', (req, res) => {
   if (q) { w.push('(b.id LIKE ? OR u.name LIKE ? OR c.venue LIKE ?)'); a.push(`%${q}%`, `%${q}%`, `%${q}%`); }
   ok(res, db.prepare(`${U.BOOKING_SELECT} WHERE ${w.join(' AND ')} ORDER BY b.created_at DESC LIMIT 300`).all(...a).map(U.booking));
 });
+r.get('/reports', (req, res) =>
+  ok(res, db.prepare(`SELECT r.id, r.comment, u.name userName, c.name courtName, COUNT(*) total, GROUP_CONCAT(NULLIF(p.reason, ''), '; ') reasons
+    FROM review_reports p JOIN reviews r ON r.id = p.review_id JOIN users u ON u.id = r.user_id JOIN courts c ON c.id = r.court_id
+    GROUP BY r.id ORDER BY total DESC`).all()));
 r.delete('/reviews/:id', (req, res) => {
   const rv = db.prepare('SELECT court_id FROM reviews WHERE id = ?').get(req.params.id);
   if (!rv) throw notFound('Ulasan tidak ditemukan');

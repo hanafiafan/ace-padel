@@ -25,14 +25,17 @@ r.get('/courts/meta/cities', (req, res) => {
   ok(res, cities);
 });
 
-const reviewRows = (courtId) =>
-  db.prepare('SELECT r.*, u.name user_name, u.skill_level FROM reviews r JOIN users u ON u.id = r.user_id WHERE r.court_id = ? ORDER BY r.created_at DESC').all(courtId)
-    .map((x) => ({ id: x.id, courtId: x.court_id, userName: x.user_name, rating: x.rating, comment: x.comment, skillLevel: x.skill_level, createdAt: x.created_at }));
+// Ulasan dari pengguna yang diblokir atau yang sudah dilaporkan si penonton tidak ditampilkan kepadanya.
+const reviewRows = (courtId, viewer) =>
+  db.prepare(`SELECT r.*, u.name user_name, u.skill_level FROM reviews r JOIN users u ON u.id = r.user_id WHERE r.court_id = ?
+    AND r.user_id NOT IN (SELECT blocked_id FROM blocks WHERE user_id = ?)
+    AND r.id NOT IN (SELECT review_id FROM review_reports WHERE user_id = ?) ORDER BY r.created_at DESC`).all(courtId, viewer?.id ?? '', viewer?.id ?? '')
+    .map((x) => ({ id: x.id, courtId: x.court_id, userId: x.user_id, userName: x.user_name, rating: x.rating, comment: x.comment, skillLevel: x.skill_level, createdAt: x.created_at }));
 
-r.get('/courts/:id', (req, res) => {
+r.get('/courts/:id', auth(false), (req, res) => {
   const c = db.prepare(`SELECT * FROM courts c WHERE id = ? AND ${approved}`).get(req.params.id);
   if (!c) throw notFound('Lapangan tidak ditemukan');
-  ok(res, { ...court(c), reviews: reviewRows(c.id) });
+  ok(res, { ...court(c), reviews: reviewRows(c.id, req.user) });
 });
 
 // Slot: terisi oleh booking aktif / diblokir mitra. Slot lewat (hari ini) ditandai past.
@@ -51,7 +54,15 @@ r.get('/courts/:id/slots', (req, res) => {
   ok(res, slots, { courtId: req.params.id, date, slots });
 });
 
-r.get('/reviews/:courtId', (req, res) => ok(res, reviewRows(req.params.courtId)));
+r.get('/reviews/:courtId', auth(false), (req, res) => ok(res, reviewRows(req.params.courtId, req.user)));
+
+r.post('/reviews/:id/report', auth(), (req, res) => {
+  const rv = db.prepare('SELECT user_id FROM reviews WHERE id = ?').get(req.params.id);
+  if (!rv) throw notFound('Ulasan tidak ditemukan');
+  if (rv.user_id === req.user.id) throw bad('Tidak bisa melaporkan ulasan sendiri');
+  db.prepare('INSERT OR IGNORE INTO review_reports VALUES (?,?,?,?)').run(req.params.id, req.user.id, String(req.body.reason || '').slice(0, 200), new Date().toISOString());
+  ok(res, null, { message: 'Laporan terkirim. Admin akan meninjau.' });
+});
 
 r.post('/reviews', auth(), (req, res) => {
   const { courtId, comment = '' } = req.body;

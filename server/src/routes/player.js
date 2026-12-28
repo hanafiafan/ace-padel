@@ -194,7 +194,7 @@ const matchRow = (m, me) => {
   };
 };
 r.get('/matches', auth(false), (req, res) =>
-  ok(res, db.prepare('SELECT m.*, u.name host_name FROM matches m JOIN users u ON u.id = m.host_id ORDER BY m.created_at DESC').all().map((m) => matchRow(m, req.user))));
+  ok(res, db.prepare(`SELECT m.*, u.name host_name FROM matches m JOIN users u ON u.id = m.host_id WHERE m.host_id NOT IN (SELECT blocked_id FROM blocks WHERE user_id = ?) ORDER BY m.created_at DESC`).all(req.user?.id ?? '').map((m) => matchRow(m, req.user))));
 
 r.post('/matches', auth(), (req, res) => {
   const { courtId, dateString, time, title, skillLevel = 'Semua Level (Casual)', pricePerPlayer = 0 } = req.body;
@@ -248,9 +248,25 @@ r.post('/friends/remove', auth(), (req, res) => {
   if (p) db.prepare('DELETE FROM friends WHERE user_id = ? AND friend_id = ?').run(req.user.id, p.id);
   ok(res, null);
 });
+const notBlocked = (col) => `${col} NOT IN (SELECT blocked_id FROM blocks WHERE user_id = ?)`;
+r.get('/blocks', auth(), (req, res) =>
+  ok(res, db.prepare('SELECT u.id, u.name FROM blocks b JOIN users u ON u.id = b.blocked_id WHERE b.user_id = ? ORDER BY u.name').all(req.user.id)));
+r.post('/blocks/add', auth(), (req, res) => {
+  const id = String(req.body.userId || '');
+  if (!db.prepare('SELECT 1 FROM users WHERE id = ?').get(id)) throw notFound('Pengguna tidak ditemukan');
+  if (id === req.user.id) throw bad('Tidak bisa memblokir diri sendiri');
+  db.prepare('INSERT OR IGNORE INTO blocks VALUES (?,?)').run(req.user.id, id);
+  db.prepare('DELETE FROM friends WHERE user_id = ? AND friend_id = ?').run(req.user.id, id);
+  ok(res, null, { message: 'Pengguna diblokir' });
+});
+r.post('/blocks/remove', auth(), (req, res) => {
+  db.prepare('DELETE FROM blocks WHERE user_id = ? AND blocked_id = ?').run(req.user.id, String(req.body.userId || ''));
+  ok(res, null, { message: 'Blokir dibuka' });
+});
+
 r.get('/players/search', auth(), (req, res) => {
   const q = `%${String(req.query.q || '').replace(/^@/, '')}%`;
-  ok(res, db.prepare("SELECT id,name,username,points FROM users WHERE role='player' AND status='active' AND id != ? AND (name LIKE ? OR username LIKE ?) LIMIT 20").all(req.user.id, q, q));
+  ok(res, db.prepare(`SELECT id,name,username,points FROM users WHERE role='player' AND status='active' AND id != ? AND ${notBlocked('id')} AND (name LIKE ? OR username LIKE ?) LIMIT 20`).all(req.user.id, req.user.id, q, q));
 });
 
 r.get('/favorites', auth(), (req, res) =>
