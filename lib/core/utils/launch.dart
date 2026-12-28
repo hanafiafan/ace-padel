@@ -3,8 +3,8 @@ import 'package:url_launcher/url_launcher.dart';
 
 /// Kontak dukungan. Ganti dengan nomor/email resmi sebelum rilis.
 class APSupport {
-  static const whatsapp = '6281234567890'; // format internasional tanpa '+'
-  static const email = 'support@acepadel.id';
+  static const whatsapp = '6285171142504'; // format internasional tanpa '+'
+  static const email = 'support@hellens.dev';
 }
 
 /// Membuka aplikasi eksternal; bila gagal, beri tahu pengguna (tidak diam-diam).

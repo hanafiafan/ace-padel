@@ -117,7 +117,12 @@ class _LoginScreenState extends State<LoginScreen> {
     } catch (error) {
       debugPrint('Google Sign-In Exception: $error');
       if (mounted) {
-        _showGoogleConfigModal(error.toString());
+        // Petunjuk konfigurasi hanya untuk developer, bukan pengguna rilis.
+        if (kDebugMode) {
+          _showGoogleConfigModal(error.toString());
+        } else {
+          setState(() => _formError = 'Login Google belum berhasil. Masuk dengan email dan kata sandi.');
+        }
       }
     } finally {
       if (mounted) {
