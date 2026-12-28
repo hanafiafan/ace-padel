@@ -7,6 +7,7 @@ import 'package:intl/intl.dart';
 import '../core/utils/haptics.dart';
 import '../core/utils/ui.dart';
 import '../core/widgets/app_kit.dart';
+import '../core/widgets/ugc_menu.dart';
 import '../services/api_service.dart';
 import '../core/widgets/responsive_container.dart';
 import '../data.dart';
@@ -336,6 +337,12 @@ class _BookingScreenState extends State<BookingScreen> {
                 ]),
               ),
               APTag('${r.rating}', tone: APTone.warning, icon: LucideIcons.star),
+              UgcMenu(
+                userId: r.userId,
+                userName: r.userName,
+                onReport: () => ReviewStore.instance.report(r.courtId, r.id),
+                onBlocked: () => ReviewStore.instance.load(r.courtId),
+              ),
             ]),
             const SizedBox(height: 10),
             Text(r.comment, style: APText.body),

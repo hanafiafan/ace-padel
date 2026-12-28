@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../core/widgets/app_kit.dart';
+import '../core/widgets/ugc_menu.dart';
 import '../core/widgets/ap_banners.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../core/utils/haptics.dart';
@@ -212,6 +213,7 @@ class _MatchCard extends StatelessWidget {
               icon: const Icon(LucideIcons.chevronRight),
               onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => BookingScreen(court: c))),
             ),
+            UgcMenu(userId: match.hostId, userName: match.hostName),
           ]),
           const SizedBox(height: 10),
           Wrap(spacing: 6, runSpacing: 6, children: [

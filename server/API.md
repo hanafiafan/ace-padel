@@ -17,7 +17,8 @@ Akun dev (hanya non-production): admin `admin@acepadel.id / admin12345`, owner `
 - `GET /courts?q&indoor=true|false&city&facility&sortBy=rating|price_asc|price_desc` → `[court]`
 - `GET /courts/:id` → court + `reviews[]`; `GET /courts/meta/cities`
 - `GET /courts/:id/slots?date=` → `slots:[{slot,available,taken,blocked,past}]` (juga di `data`)
-- `GET /reviews/:courtId`; `POST /reviews {courtId,rating,comment}` (auth, harus pernah booking)
+- `GET /reviews/:courtId`; `POST /reviews {courtId,rating,comment}` (auth, harus pernah booking); `POST /reviews/:id/report {reason}` (auth)
+- `GET /blocks`; `POST /blocks/add|remove {userId}` (auth). Ulasan, mabar, dan pencarian pemain menyembunyikan pengguna yang diblokir
 - `GET /coaches`; `GET /vouchers`; `POST /vouchers/validate {code,price}` → `{valid,data:{...,discount}}`
 - `GET /leaderboard?scope=friends` (auth opsional) → `[{rank,id,name,username,photoUrl,points,wins,matches,isMe}]`
 - `GET /public/stats` → `{venues,courts,players,bookings,cities}` (untuk landing)
@@ -52,7 +53,7 @@ Akun dev (hanya non-production): admin `admin@acepadel.id / admin12345`, owner `
 - `GET /courts?status`, `PATCH /courts/:id/status {status:'approved'|'rejected'|'suspended'|'pending',reason}`, `DELETE /courts/:id`
 - `GET|POST /vouchers {code,title,description,discountAmount|percentage(0-1),maxDiscount,minSpend,usageLimit,expiresAt}`, `PATCH|DELETE /vouchers/:code`
 - `GET|POST /coaches`, `PATCH /coaches/:id`
-- `GET /bookings?status&q`, `DELETE /reviews/:id`, `DELETE /matches/:id`
+- `GET /bookings?status&q`, `GET /reports`, `DELETE /reviews/:id`, `DELETE /matches/:id`
 
 ## Menjalankan
 `cd server && npm install && npm start` (port 3001; `PORT`, `DB_PATH`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `CORS_ORIGIN`, `GOOGLE_CLIENT_ID`, `PAYMENT_MODE`, `PAYMENT_WEBHOOK_SECRET`). Web: `/` landing, `/app` panel. DB: SQLite `data/acepadel.sqlite` (otomatis dibuat + seed).

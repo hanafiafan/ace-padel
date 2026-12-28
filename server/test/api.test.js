@@ -106,3 +106,24 @@ test('devices: register, validasi & unauth', async () => {
   assert.equal((await call('POST', '/api/devices', {}, a)).status, 400);
   assert.equal((await call('DELETE', '/api/devices', { token: 'tok123' }, a)).data.removed, true);
 });
+
+test('UGC: lapor ulasan dan blokir pengguna', async () => {
+  const me = (await call('POST', '/api/auth/register', { name: 'Ugc', email: 'ugc@x.id', password: 'secret123' })).token;
+  const reviews = async (t) => (await call('GET', '/api/reviews/c1', null, t)).data;
+  const all = await reviews();
+  assert.ok(all.length && all[0].userId);
+  const [first] = all;
+  assert.equal((await call('POST', `/api/reviews/${first.id}/report`, { reason: 'spam' })).status, 401);
+  assert.equal((await call('POST', `/api/reviews/${first.id}/report`, { reason: 'spam' }, me)).status, 200);
+  assert.ok(!(await reviews(me)).some((r) => r.id === first.id));
+  assert.equal((await reviews()).length, all.length);
+  const admin = await login('admin@acepadel.id', 'admin12345');
+  assert.equal((await call('GET', '/api/admin/reports', null, admin)).data[0].id, first.id);
+  assert.equal((await call('POST', '/api/blocks/add', { userId: first.userId }, me)).status, 200);
+  assert.ok(!(await reviews(me)).some((r) => r.userId === first.userId));
+  assert.equal((await call('GET', '/api/blocks', null, me)).data.length, 1);
+  assert.equal((await call('GET', '/api/players/search?q=a', null, me)).status, 200);
+  assert.equal((await call('GET', '/api/matches', null, me)).status, 200);
+  await call('POST', '/api/blocks/remove', { userId: first.userId }, me);
+  assert.equal((await call('GET', '/api/blocks', null, me)).data.length, 0);
+});

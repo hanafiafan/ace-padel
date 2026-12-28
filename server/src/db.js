@@ -76,6 +76,14 @@ CREATE TABLE IF NOT EXISTS reviews (
   user_id TEXT NOT NULL REFERENCES users(id),
   rating REAL NOT NULL CHECK (rating BETWEEN 1 AND 5), comment TEXT DEFAULT '', created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS review_reports (
+  review_id TEXT NOT NULL REFERENCES reviews(id) ON DELETE CASCADE, user_id TEXT NOT NULL REFERENCES users(id),
+  reason TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL, PRIMARY KEY (review_id, user_id)
+);
+CREATE TABLE IF NOT EXISTS blocks (
+  user_id TEXT NOT NULL REFERENCES users(id), blocked_id TEXT NOT NULL REFERENCES users(id),
+  PRIMARY KEY (user_id, blocked_id)
+);
 CREATE TABLE IF NOT EXISTS friends (
   user_id TEXT NOT NULL REFERENCES users(id), friend_id TEXT NOT NULL REFERENCES users(id),
   PRIMARY KEY (user_id, friend_id)

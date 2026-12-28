@@ -622,6 +622,23 @@ class FriendStore extends ChangeNotifier with LoadState {
   }
 }
 
+// ================= Blokir pengguna =================
+
+class BlockStore {
+  static Future<List<({String id, String name})>> list() async =>
+      _maps(await _api.get('/blocks')).map((m) => (id: '${m['id']}', name: '${m['name']}')).toList();
+
+  static Future<void> block(String userId) async {
+    await _api.post('/blocks/add', {'userId': userId});
+    await Future.wait([MatchStore.instance.refresh(), FriendStore.instance.refresh()]);
+  }
+
+  static Future<void> unblock(String userId) async {
+    await _api.post('/blocks/remove', {'userId': userId});
+    await MatchStore.instance.refresh();
+  }
+}
+
 // ================= Reviews =================
 
 class ReviewStore extends ChangeNotifier {
@@ -635,9 +652,14 @@ class ReviewStore extends ChangeNotifier {
   Future<void> load(String courtId) async {
     try {
       _reviews[courtId] =
-          _maps(await _api.get('/reviews/$courtId', auth: false)).map(CourtReview.fromJson).toList();
+          _maps(await _api.get('/reviews/$courtId', auth: _api.hasToken)).map(CourtReview.fromJson).toList();
       notifyListeners();
     } on ApiException catch (_) {}
+  }
+
+  Future<void> report(String courtId, String reviewId) async {
+    await _api.post('/reviews/$reviewId/report', {});
+    await load(courtId);
   }
 
   /// POST /reviews (server requires a previous booking at the court).

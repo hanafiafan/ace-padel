@@ -157,7 +157,9 @@ route('admin/moderation', A, async ({ el }) => {
       on(tb, 'click', '[data-dm]', async (e, b) => { if (!(await confirmDialog({ title: 'Hapus mabar?', message: 'Mabar akan dihapus untuk semua peserta.', confirmText: 'Hapus', danger: true }))) return; busy(b, async () => { await send('DELETE', `/admin/matches/${b.dataset.dm}`); toast('Mabar dihapus'); draw(); }); });
     } else {
       const rows = courtId ? (await get(`/reviews/${courtId}`)).data : [];
-      mount(tb, html`<div class="toolbar" style="margin-top:16px"><select class="input" id="cs" aria-label="Lapangan" style="max-width:420px">${courts.map((c) => html`<option value="${c.id}" ${raw(c.id === courtId ? 'selected' : '')}>${c.name} — ${c.venue}</option>`)}</select></div>
+      const reported = (await get('/admin/reports')).data;
+      mount(tb, html`${reported.length ? html`<section class="card" style="margin-top:16px">${table([{ h: 'Ulasan dilaporkan', cell: (r) => html`<b>${r.userName}</b> · <small class="muted">${r.courtName}</small><br><small>${r.comment}</small>` }, { h: 'Alasan', cell: (r) => r.reasons || '-' }, { h: 'Laporan', cls: 'num', cell: (r) => r.total },
+        { h: '', cls: 'r', cell: (r) => html`<button class="btn sm danger" data-dr="${r.id}">${icon('trash')}Hapus</button>` }], reported)}</section>` : ''}<div class="toolbar" style="margin-top:16px"><select class="input" id="cs" aria-label="Lapangan" style="max-width:420px">${courts.map((c) => html`<option value="${c.id}" ${raw(c.id === courtId ? 'selected' : '')}>${c.name} — ${c.venue}</option>`)}</select></div>
         <section class="card">${table([{ h: 'Ulasan', cell: (r) => html`<b>${r.userName}</b> <span class="stars">${'★'.repeat(Math.round(r.rating))}</span><br><small>${r.comment}</small>` }, { h: 'Tanggal', cell: (r) => dateTimeId(r.createdAt) },
         { h: '', cls: 'r', cell: (r) => html`<button class="btn sm danger" data-dr="${r.id}">${icon('trash')}Hapus</button>` }], rows, { empty: empty('Belum ada ulasan', 'Lapangan ini belum memiliki ulasan.') })}</section>`);
       $('#cs', tb).onchange = (e) => { courtId = e.target.value; draw(); };

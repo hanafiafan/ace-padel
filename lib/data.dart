@@ -1717,6 +1717,7 @@ class OpenMatch {
 class CourtReview {
   final String id;
   final String courtId;
+  final String userId;
   final String userName;
   final double rating;
   final String comment;
@@ -1725,6 +1726,7 @@ class CourtReview {
   const CourtReview({
     required this.id,
     required this.courtId,
+    this.userId = '',
     required this.userName,
     required this.rating,
     required this.comment,
@@ -1735,6 +1737,7 @@ class CourtReview {
   factory CourtReview.fromJson(Map<String, dynamic> m) => CourtReview(
         id: '${m['id']}',
         courtId: '${m['courtId']}',
+        userId: '${m['userId'] ?? ''}',
         userName: (m['userName'] as String?) ?? 'Pemain',
         rating: (m['rating'] as num?)?.toDouble() ?? 0,
         comment: (m['comment'] as String?) ?? '',
