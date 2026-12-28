@@ -41,7 +41,7 @@ env:
 - takeScreenshot: results/screenshots/03_02_slot_dipilih
 - tapOn: ".*LANJUT KONFIRMASI.*"
 - assertVisible: ".*Konfirmasi Reservasi.*"
-- assertVisible: ".*PRO RENTAL GEAR.*"
+- assertVisible: ".*Sewa perlengkapan.*"
 - tapOn: ".*BOLA RESMI \\(3\\).*"
 - takeScreenshot: results/screenshots/03_03_konfirmasi_gear
 - tapOn: ".*KONFIRMASI BOOKING SEKARANG.*"

@@ -1,9 +1,7 @@
-import '../core/widgets/ap_shape.dart';
 import 'package:flutter/material.dart';
+import '../core/widgets/app_kit.dart';
 import '../core/utils/launch.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import '../core/widgets/ap_decor.dart';
-import '../theme.dart';
 
 class HelpScreen extends StatelessWidget {
   const HelpScreen({super.key});
@@ -34,167 +32,49 @@ class HelpScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AP.cloud,
-      appBar: AppBar(
-        backgroundColor: AP.cloud,
-        elevation: 0,
-        foregroundColor: AP.ink,
-        title: const Text(
-          'Pusat Bantuan & FAQ',
-          style: TextStyle(fontWeight: FontWeight.w800),
-        ),
-      ),
-      body: APList(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 24),
+      appBar: AppBar(titleSpacing: 0, title: const Text('Bantuan & FAQ')),
+      body: ListView(
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 24),
         children: [
-          // Contact banner
-          Container(
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              gradient:  LinearGradient(
-                colors: [AP.blueDark, AP.blue],
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-              ),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'BUTUH BANTUAN LANGSUNG?',
-                  style: TextStyle(fontFamily: 'Display', 
-                    color: Colors.white,
-                    fontSize: 20.7,
-                    fontWeight: FontWeight.w800,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                const Text(
-                  'Tim customer care Ace Padel siap membantu setiap hari pukul 08:00 – 22:00 WIB.',
-                  style: TextStyle(color: Colors.white70, fontSize: 13),
-                ),
-                const SizedBox(height: 16),
-                Row(
-                  children: [
-                    ElevatedButton.icon(
-                      onPressed: () => APLaunch.whatsapp(context),
-                      icon: const Icon(LucideIcons.messageCircle, size: 16),
-                      label: const Text('Chat WhatsApp'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: AP.lime,
-                        foregroundColor: AP.onLime,
-                        elevation: 0,
-                        shape: const ChamferBorder(br: 10, tl: 10),
-                      ),
-                    ),
-                    const SizedBox(width: 10),
-                    OutlinedButton.icon(
-                      onPressed: () => APLaunch.email(context),
-                      icon: const Icon(LucideIcons.mail, size: 16, color: Colors.white),
-                      label: const Text(
-                        'Kirim Email',
-                        style: TextStyle(color: Colors.white),
-                      ),
-                      style: OutlinedButton.styleFrom(
-                        side: const BorderSide(color: Colors.white30),
-                        shape: const ChamferBorder(br: 10, tl: 10),
-                      ),
-                    ),
-                  ],
-                ),
-              ],
-            ),
+          const APCallout(title: 'Ada yang bisa dibantu?', script: 'kami bantu sampai beres', image: 'assets/art/obj_headset.webp', height: 130, imageLeft: true),
+          const SizedBox(height: 12),
+          APCard(
+            child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+              Text('Butuh bantuan langsung?', style: APText.section),
+              const SizedBox(height: 4),
+              const Text('Tim customer care Ace Padel siap membantu setiap hari pukul 08:00 – 22:00 WIB.',
+                  style: APText.muted),
+              const SizedBox(height: 14),
+              AppButton(label: 'Chat WhatsApp', icon: LucideIcons.messageCircle, onPressed: () => APLaunch.whatsapp(context)),
+              const SizedBox(height: 8),
+              AppButton(
+                  label: 'Kirim Email',
+                  icon: LucideIcons.mail,
+                  variant: AppButtonVariant.outline,
+                  onPressed: () => APLaunch.email(context)),
+            ]),
           ),
-
+          const SizedBox(height: 12),
+          const SectionHeader('Pertanyaan umum'),
+          APCard(
+            padding: EdgeInsets.zero,
+            child: Column(children: [
+              for (final f in _faqs)
+                ExpansionTile(
+                  shape: const Border(),
+                  collapsedShape: const Border(),
+                  title: Text(f['q']!, style: APText.title),
+                  childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                  expandedCrossAxisAlignment: CrossAxisAlignment.start,
+                  children: [Text(f['a']!, style: APText.muted.copyWith(fontSize: 13))],
+                ),
+            ]),
+          ),
           const SizedBox(height: 24),
-
-          const Text(
-            'PERTANYAAN SERING DIAJUKAN (FAQ)',
-            style: TextStyle(fontFamily: 'Display', fontSize: 20.7, fontWeight: FontWeight.w800),
-          ),
-          const SizedBox(height: 14),
-
-          ..._faqs.map((f) => Container(
-                margin: const EdgeInsets.only(bottom: 12),
-                decoration: BoxDecoration(
-                  color: AP.surface,
-                  borderRadius: BorderRadius.circular(18),
-                  border: Border.all(color: AP.line),
-                ),
-                child: Theme(
-                  data: Theme.of(context).copyWith(
-                    dividerColor: Colors.transparent,
-                  ),
-                  child: ExpansionTile(
-                    title: Text(
-                      f['q']!,
-                      style:  TextStyle(
-                        fontWeight: FontWeight.w700,
-                        fontSize: 14,
-                        color: AP.ink,
-                      ),
-                    ),
-                    childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
-                    children: [
-                      Text(
-                        f['a']!,
-                        style:  TextStyle(
-                          color: AP.slate,
-                          fontSize: 13,
-                          height: 1.5,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              )),
-
-          const SizedBox(height: 24),
-
-          // Company credit
-          Center(
-            child: Column(
-              children: [
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Container(
-                      width: 8,
-                      height: 8,
-                      decoration: const BoxDecoration(
-                        color: AP.lime,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(
-                      'Ace Padel by hellens.dev',
-                      style: TextStyle(
-                        fontWeight: FontWeight.w800,
-                        fontSize: 13,
-                        color: AP.ink,
-                        letterSpacing: 0.2,
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 4),
-                 Text(
-                  'Versi 1.0.0 • https://hellens.dev',
-                  style: TextStyle(
-                    fontSize: 12,
-                    color: AP.slate,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 16),
+          const Text('Ace Padel by hellens.dev\nVersi 1.0.0 • https://hellens.dev',
+              textAlign: TextAlign.center, style: APText.muted),
         ],
       ),
     );
   }
 }
-

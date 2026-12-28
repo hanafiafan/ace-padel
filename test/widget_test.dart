@@ -30,7 +30,7 @@ void main() {
 
     expect(find.text('Selamat Datang'), findsOneWidget);
     expect(find.text('Masuk dengan Google'), findsOneWidget);
-    expect(find.text('Masuk'), findsWidgets);
+    expect(find.text('Masuk'), findsOneWidget);
 
     // Register form toggles
     await tester.tap(find.text('Belum punya akun? Daftar'));
@@ -45,7 +45,7 @@ void main() {
     }
     await tester.tap(find.text('Courts'));
     await tester.pumpAndSettle();
-    expect(find.text('CARI LAPANGAN'), findsOneWidget);
+    expect(find.text('Cari lapangan'), findsOneWidget);
 
     // Guests must log in to see bookings
     await tester.tap(find.text('Bookings'));
@@ -54,7 +54,7 @@ void main() {
 
     await tester.tap(find.text('Profile'));
     await tester.pumpAndSettle();
-    expect(find.text('PROFIL SAYA'), findsOneWidget);
+    expect(find.text('Profil saya'), findsOneWidget);
     await tester.drag(find.byType(ListView).last, const Offset(0, -500));
     await tester.pumpAndSettle();
     expect(find.text('Masuk / Daftar'), findsOneWidget);

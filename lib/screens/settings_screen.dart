@@ -1,13 +1,10 @@
-import '../core/widgets/ap_shape.dart';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../core/theme/app_theme.dart';
-import '../core/theme/theme_controller.dart';
 import '../core/utils/haptics.dart';
-import '../core/widgets/ap_decor.dart';
+import '../core/widgets/app_kit.dart';
 import '../core/widgets/responsive_container.dart';
 import '../core/utils/ui.dart';
 import '../services/api_service.dart';
@@ -30,7 +27,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
   String _cacheSize = '0.0 MB';
   String _apiStatus = 'MENGECEK…';
   bool _apiOnline = false;
-  bool _isClearingCache = false;
 
   @override
   void initState() {
@@ -87,14 +83,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
   Future<void> _clearCache() async {
     APHaptics.medium();
-    setState(() => _isClearingCache = true);
     PaintingBinding.instance.imageCache
       ..clear()
       ..clearLiveImages();
     if (!mounted) return;
     setState(() {
       _refreshCacheSize();
-      _isClearingCache = false;
     });
     showInfo(context, 'Cache aset dan data visual berhasil dibersihkan.');
   }
@@ -113,319 +107,57 @@ class _SettingsScreenState extends State<SettingsScreen> {
     if (mounted) showInfo(context, 'Data profil & riwayat booking (JSON) disalin ke clipboard.');
   }
 
+  Widget _switchItem(String key) {
+    final entry = _prefs[key]!;
+    return SwitchListTile(
+      value: _values[key]!,
+      onChanged: (v) => _set(key, v),
+      title: Text(entry.$1, style: APText.title),
+      subtitle: Text(entry.$2, style: APText.muted),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final mode = ThemeController.instance.mode;
     return ResponsiveContainer(
-      child: SportyCourtBackdrop(
-        child: Scaffold(
-          backgroundColor: Colors.transparent,
-          appBar: AppBar(
-            backgroundColor: Colors.transparent,
-            elevation: 0,
-            foregroundColor: AP.ink,
-            title: Text(
-              'PENGATURAN',
-              style: TextStyle(
-                fontFamily: 'Display',
-
-                fontWeight: FontWeight.w900,
-                fontSize: 22,
-                color: AP.ink,
+      child: Scaffold(
+        appBar: AppBar(titleSpacing: 0, title: const Text('Pengaturan')),
+        body: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
+          children: [
+            const SectionHeader('Preferensi'),
+            APMenu(children: [_switchItem('notif_reminder'), _switchItem('haptics')]),
+            const SizedBox(height: 12),
+            const SectionHeader('Data & privasi'),
+            APMenu(children: [
+              APMenuTile(
+                icon: LucideIcons.trash2,
+                title: 'Bersihkan Cache Aset',
+                subtitle: 'Ukuran penyimpanan cache: $_cacheSize',
+                onTap: _clearCache,
               ),
-            ),
-          ),
-          body: ListView(
-            padding: const EdgeInsets.fromLTRB(20, 8, 20, 36),
-            children: [
-              // 1. Tampilan & Mode Gelap
-              _sectionHeader('TAMPILAN', LucideIcons.palette),
-              Container(
-                padding: const EdgeInsets.all(6),
-                decoration: _cardDeco(),
-                child: Row(
-                  children: [
-                    for (final m in ThemeMode.values)
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () {
-                            APHaptics.light();
-                            ThemeController.instance.set(m);
-                            setState(() {});
-                          },
-                          child: AnimatedContainer(
-                            duration: const Duration(milliseconds: 200),
-                            padding: const EdgeInsets.symmetric(vertical: 12),
-                            decoration: ShapeDecoration(
-                              color: mode == m ? APColors.lime : Colors.transparent,
-                              shape: const ChamferBorder(br: 10, tl: 4),
-                              shadows: mode == m ? [BoxShadow(color: APColors.lime.withValues(alpha: 0.3), blurRadius: 6)] : null,
-                            ),
-                            child: Column(
-                              children: [
-                                Icon(
-                                  switch (m) {
-                                    ThemeMode.system => LucideIcons.smartphone,
-                                    ThemeMode.light => LucideIcons.sun,
-                                    ThemeMode.dark => LucideIcons.moon,
-                                  },
-                                  size: 20,
-                                  color: mode == m ? APColors.onLime : AP.slate,
-                                ),
-                                const SizedBox(height: 6),
-                                Text(
-                                  ThemeController.label(m).toUpperCase(),
-                                  style: TextStyle(
-                                    fontFamily: 'Display',
-
-                                    fontSize: 11,
-                                    fontWeight: FontWeight.w900,
-                                    color: mode == m ? APColors.onLime : AP.slate,
-                                    letterSpacing: 0.4,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
+              APMenuTile(
+                icon: LucideIcons.fileSpreadsheet,
+                title: 'Ekspor Data & Riwayat Pertandingan',
+                subtitle: 'Salin data profil & statistik (JSON) ke clipboard',
+                trailing: const Icon(LucideIcons.download, size: 18, color: APColors.slate),
+                onTap: _exportData,
               ),
-
-              const SizedBox(height: 18),
-
-              // 2. Notifikasi & Telemetri Real-time
-              _sectionHeader('NOTIFIKASI', LucideIcons.bell),
-              Container(
-                decoration: _cardDeco(),
-                child: Column(
-                  children: [
-                    _switchItem('notif_reminder'),
-                  ],
-                ),
+            ]),
+            const SizedBox(height: 12),
+            const SectionHeader('Informasi sistem'),
+            APMenu(children: [
+              const APMenuTile(icon: LucideIcons.info, title: 'Versi Aplikasi', trailing: Text('v1.0.0 (build 1)', style: APText.muted)),
+              APMenuTile(
+                icon: LucideIcons.server,
+                title: 'Status API Gateway',
+                trailing: APTag(_apiStatus, tone: _apiOnline ? APTone.success : APTone.danger),
               ),
-
-              const SizedBox(height: 18),
-
-              // 3. Hardware & Umpan Balik Taktis
-              _sectionHeader('GETARAN', LucideIcons.vibrate),
-              Container(
-                decoration: _cardDeco(),
-                child: Column(
-                  children: [
-                    _switchItem('haptics'),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 18),
-
-              // 4. Integrasi Olahraga & Privasi
-              _sectionHeader('DATA & PRIVASI', LucideIcons.shieldCheck),
-              Container(
-                decoration: _cardDeco(),
-                child: Column(
-                  children: [
-                    // Clear Cache Action
-                    ListTile(
-                      leading: Container(
-                        padding: const EdgeInsets.all(7),
-                        decoration: ShapeDecoration(
-                          color: APColors.blue.withValues(alpha: 0.1),
-                          shape: const ChamferBorder(br: 6, tl: 3),
-                        ),
-                        child: Icon(LucideIcons.trash2, color: APColors.blue, size: 17),
-                      ),
-                      title: const Text(
-                        'Bersihkan Cache Aset',
-                        style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
-                      ),
-                      subtitle: Text(
-                        'Ukuran penyimpanan cache: $_cacheSize',
-                        style: TextStyle(color: AP.slate, fontSize: 11),
-                      ),
-                      trailing: ElevatedButton(
-                        onPressed: _isClearingCache ? null : _clearCache,
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: AP.cloud,
-                          foregroundColor: AP.ink,
-                          elevation: 0,
-                          minimumSize: Size.zero,
-                          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-                          shape: const ChamferBorder(br: 6, tl: 3),
-                        ),
-                        child: _isClearingCache
-                            ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2))
-                            : const Text('Bersihkan', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w800)),
-                      ),
-                    ),
-                    Divider(height: 1, color: AP.line),
-                    // Export Data Action
-                    ListTile(
-                      onTap: _exportData,
-                      leading: Container(
-                        padding: const EdgeInsets.all(7),
-                        decoration: ShapeDecoration(
-                          color: APColors.blue.withValues(alpha: 0.1),
-                          shape: const ChamferBorder(br: 6, tl: 3),
-                        ),
-                        child: Icon(LucideIcons.fileSpreadsheet, color: APColors.blue, size: 17),
-                      ),
-                      title: const Text(
-                        'Ekspor Data & Riwayat Pertandingan',
-                        style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5),
-                      ),
-                      subtitle: Text(
-                        'Salin data profil & statistik (JSON) ke clipboard',
-                        style: TextStyle(color: AP.slate, fontSize: 11),
-                      ),
-                      trailing: Icon(LucideIcons.download, size: 16, color: AP.slate),
-                    ),
-                  ],
-                ),
-              ),
-
-              const SizedBox(height: 18),
-
-              // 5. Tentang Sistem & Telemetri
-              _sectionHeader('INFORMASI SISTEM', LucideIcons.cpu),
-              Container(
-                decoration: _cardDeco(),
-                child: Column(
-                  children: [
-                    ListTile(
-                      leading: Container(
-                        padding: const EdgeInsets.all(7),
-                        decoration: ShapeDecoration(
-                          color: APColors.blue.withValues(alpha: 0.1),
-                          shape: const ChamferBorder(br: 6, tl: 3),
-                        ),
-                        child: Icon(LucideIcons.info, color: APColors.blue, size: 17),
-                      ),
-                      title: const Text('Versi Aplikasi', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
-                      trailing: Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
-                        decoration: const ShapeDecoration(
-                          color: APColors.lime,
-                          shape: ChamferBorder(br: 4, tl: 2),
-                        ),
-                        child: const Text(
-                          'v1.0.0 (build 1)',
-                          style: TextStyle(
-                            fontFamily: 'Display',
-
-                            color: APColors.onLime,
-                            fontSize: 9.5,
-                            fontWeight: FontWeight.w900,
-                          ),
-                        ),
-                      ),
-                    ),
-                    Divider(height: 1, color: AP.line),
-                    ListTile(
-                      leading: Container(
-                        padding: const EdgeInsets.all(7),
-                        decoration: ShapeDecoration(
-                          color: APColors.blue.withValues(alpha: 0.1),
-                          shape: const ChamferBorder(br: 6, tl: 3),
-                        ),
-                        child: Icon(LucideIcons.server, color: APColors.blue, size: 17),
-                      ),
-                      title: const Text('Status API Gateway', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
-                      trailing: Row(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Container(
-                            width: 6,
-                            height: 6,
-                            decoration: BoxDecoration(
-                              color: _apiOnline ? const Color(0xFF10B981) : const Color(0xFFEF4444),
-                              shape: BoxShape.circle,
-                            ),
-                          ),
-                          const SizedBox(width: 5),
-                          Text(
-                            _apiStatus,
-                            style: TextStyle(
-                              fontFamily: 'Display',
-
-                              fontWeight: FontWeight.w900,
-                              fontSize: 11,
-                              color: _apiOnline ? const Color(0xFF10B981) : const Color(0xFFEF4444),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Divider(height: 1, color: AP.line),
-                    ListTile(
-                      leading: Container(
-                        padding: const EdgeInsets.all(7),
-                        decoration: ShapeDecoration(
-                          color: APColors.blue.withValues(alpha: 0.1),
-                          shape: const ChamferBorder(br: 6, tl: 3),
-                        ),
-                        child: Icon(LucideIcons.code, color: APColors.blue, size: 17),
-                      ),
-                      title: const Text('Pengembang & Arsitektur', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
-                      trailing: Text('hellens.dev • Afan', style: TextStyle(color: AP.slate, fontSize: 12, fontWeight: FontWeight.w600)),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+              const APMenuTile(icon: LucideIcons.code, title: 'Pengembang', trailing: Text('hellens.dev • Afan', style: APText.muted)),
+            ]),
+          ],
         ),
       ),
     );
   }
-
-  Widget _switchItem(String key) {
-    final entry = _prefs[key]!;
-    return SwitchListTile.adaptive(
-      value: _values[key]!,
-      onChanged: (v) => _set(key, v),
-      title: Text(entry.$1, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
-      subtitle: Text(entry.$2, style: TextStyle(color: AP.slate, fontSize: 11)),
-      activeThumbColor: APColors.onLime,
-      activeTrackColor: APColors.lime,
-    );
-  }
-
-  ShapeDecoration _cardDeco() => ShapeDecoration(
-        color: AP.surface,
-        shape: const ChamferBorder(br: 18, tl: 8),
-        shadows: APShadows.card,
-      );
-
-  Widget _sectionHeader(String title, IconData icon) => Padding(
-        padding: const EdgeInsets.fromLTRB(4, 16, 4, 8),
-        child: Row(
-          children: [
-            Container(
-              width: 3.5,
-              height: 14,
-              decoration: const ShapeDecoration(
-                color: APColors.lime,
-                shape: ChamferBorder(br: 2, tl: 2),
-              ),
-            ),
-            const SizedBox(width: 6),
-            Icon(icon, size: 15, color: APColors.blue),
-            const SizedBox(width: 6),
-            Text(
-              title,
-              style: TextStyle(
-                fontFamily: 'Display',
-
-                fontSize: 13,
-                fontWeight: FontWeight.w900,
-                color: AP.ink,
-                letterSpacing: 0.4,
-              ),
-            ),
-          ],
-        ),
-      );
 }

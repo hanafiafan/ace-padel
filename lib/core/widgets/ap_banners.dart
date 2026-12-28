@@ -1,12 +1,9 @@
-import 'ap_shape.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../services/api_service.dart';
 import '../theme/app_theme.dart';
 import '../utils/haptics.dart';
-
-const _kDisplay = 'Display';
+import 'ap_poster.dart';
 
 /// Bundled asset (`assets/...`) or a server path (`/img/..`, `/uploads/..`).
 ImageProvider apImageProvider(String src) => src.startsWith('assets/')
@@ -62,29 +59,27 @@ class APPhoto extends StatelessWidget {
 }
 
 class APBannerData {
-  final String asset;
-  final String tag;
   final String title;
-  final String subtitle;
+  final String accent;
+  final String script;
   final String cta;
-  final Alignment alignment;
+  final String image;
   final VoidCallback onTap;
   const APBannerData({
-    required this.asset,
-    required this.tag,
     required this.title,
-    required this.subtitle,
+    required this.accent,
+    required this.script,
     required this.cta,
+    required this.image,
     required this.onTap,
-    this.alignment = Alignment.center,
   });
 }
 
-/// Auto-advancing photo banner carousel with a pill indicator.
+/// Auto-advancing poster carousel with a pill indicator.
 class APBannerCarousel extends StatefulWidget {
   final List<APBannerData> banners;
   final double height;
-  const APBannerCarousel({super.key, required this.banners, this.height = 184});
+  const APBannerCarousel({super.key, required this.banners, this.height = 196});
 
   @override
   State<APBannerCarousel> createState() => _APBannerCarouselState();
@@ -124,45 +119,17 @@ class _APBannerCarouselState extends State<APBannerCarousel> {
             final b = widget.banners[i];
             return Padding(
               padding: const EdgeInsets.only(right: 10),
-              child: GestureDetector(
+              child: APPoster(
+                height: widget.height,
+                title: b.title,
+                accent: b.accent,
+                script: b.script,
+                cta: b.cta,
+                image: b.image,
                 onTap: () {
                   APHaptics.light();
                   b.onTap();
                 },
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(14),
-                  child: APPhoto(
-                    asset: b.asset,
-                    alignment: b.alignment,
-                    child: Padding(
-                      padding: const EdgeInsets.all(18),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          Text(b.tag.toUpperCase(),
-                              style: const TextStyle(color: APColors.lime, fontSize: 11, fontWeight: FontWeight.w700, letterSpacing: 1.4)),
-                          const SizedBox(height: 4),
-                          Text(b.title,
-                              style: const TextStyle(
-                                  fontFamily: _kDisplay, color: Colors.white, fontSize: 30, fontWeight: FontWeight.w700, height: 1.0)),
-                          const SizedBox(height: 6),
-                          Row(children: [
-                            Expanded(
-                              child: Text(b.subtitle,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: TextStyle(color: Colors.white.withValues(alpha: .82), fontSize: 13)),
-                            ),
-                            Text(b.cta, style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w700)),
-                            const SizedBox(width: 4),
-                            const Icon(LucideIcons.arrowRight, color: Colors.white, size: 14),
-                          ]),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
               ),
             );
           },
@@ -193,7 +160,7 @@ class APQuickAction {
   const APQuickAction(this.image, this.label, this.onTap);
 }
 
-/// Four equal actions, each a 3D icon on its own navy backdrop.
+/// Empat aksi utama: benda 3D di ubin putih.
 class APQuickActions extends StatelessWidget {
   final List<APQuickAction> actions;
   const APQuickActions({super.key, required this.actions});
@@ -212,154 +179,27 @@ class APQuickActions extends StatelessWidget {
                     APHaptics.light();
                     a.onTap();
                   },
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(14),
-                    child: ColoredBox(
-                      // Matches the backdrop baked into the icon renders.
-                      color: const Color(0xFF0D112F),
-                      child: Column(mainAxisSize: MainAxisSize.min, children: [
-                        AspectRatio(aspectRatio: 1, child: Image.asset(a.image, cacheWidth: 256)),
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(4, 0, 4, 10),
-                          child: Text(
-                            a.label,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w700),
-                          ),
+                  child: Column(mainAxisSize: MainAxisSize.min, children: [
+                    AspectRatio(
+                      aspectRatio: 1,
+                      child: DecoratedBox(
+                        decoration: BoxDecoration(
+                          color: APColors.surface,
+                          borderRadius: BorderRadius.circular(20),
+                          boxShadow: kCardShadow,
                         ),
-                      ]),
+                        child: Padding(padding: const EdgeInsets.all(8), child: Image.asset(a.image, cacheWidth: 256)),
+                      ),
                     ),
-                  ),
+                    const SizedBox(height: 8),
+                    Text(a.label,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(color: APColors.ink, fontSize: 12.5, fontWeight: FontWeight.w700)),
+                  ]),
                 ),
               ),
             ),
           ),
       ]);
-}
-
-/// Home header: real court photo, tournament radar badge, greeting, athletic primary action.
-class APPhotoHero extends StatelessWidget {
-  final String name;
-  final String line;
-  final String cta;
-  final VoidCallback onCta;
-  const APPhotoHero({super.key, required this.name, required this.line, required this.cta, required this.onCta});
-
-  @override
-  Widget build(BuildContext context) => ClipRRect(
-        borderRadius: BorderRadius.circular(18),
-        child: SizedBox(
-          height: 220,
-          child: APPhoto(
-            asset: 'assets/images/foto_hero.jpg',
-            alignment: const Alignment(.3, -.3),
-            scrim: .82,
-            child: Stack(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.all(20),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: [
-                      Row(
-                        children: [
-                          Text(
-                            'HALO, ${name.toUpperCase()}',
-                            style: TextStyle(
-                              fontFamily: _kDisplay,
-
-                              color: Colors.white.withValues(alpha: .85),
-                              fontSize: 12,
-                              fontWeight: FontWeight.w800,
-                              letterSpacing: 1.2,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      const Text(
-                        'SIAP MAIN\nHARI INI?',
-                        style: TextStyle(
-                          fontFamily: _kDisplay,
-
-                          color: Colors.white,
-                          fontSize: 40,
-                          fontWeight: FontWeight.w900,
-                          height: .92,
-                          letterSpacing: -0.5,
-                        ),
-                      ),
-                      const SizedBox(height: 14),
-                      Row(
-                        children: [
-                          Expanded(
-                            child: Row(
-                              children: [
-                                const Icon(LucideIcons.mapPin, color: APColors.lime, size: 14),
-                                const SizedBox(width: 4),
-                                Expanded(
-                                  child: Text(
-                                    line,
-                                    style: TextStyle(
-                                      color: Colors.white.withValues(alpha: .9),
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                  ),
-                                ),
-                              ],
-                            ),
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              APHaptics.medium();
-                              onCta();
-                            },
-                            child: Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
-                              decoration: ShapeDecoration(
-                                color: APColors.lime,
-                                shape: const ChamferBorder(br: 10, tl: 8),
-                                shadows: const [
-                                  BoxShadow(
-                                    color: Color(0x66D4FF00),
-                                    blurRadius: 14,
-                                    offset: Offset(0, 4),
-                                  ),
-                                ],
-                              ),
-                              child: Row(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  Text(
-                                    cta.toUpperCase(),
-                                    style: const TextStyle(
-                                      fontFamily: _kDisplay,
-
-                                      color: APColors.onLime,
-                                      fontWeight: FontWeight.w900,
-                                      fontSize: 13,
-                                      letterSpacing: 0.5,
-                                    ),
-                                  ),
-                                  const SizedBox(width: 6),
-                                  const Icon(LucideIcons.arrowRight, size: 15, color: APColors.onLime),
-                                ],
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      );
 }

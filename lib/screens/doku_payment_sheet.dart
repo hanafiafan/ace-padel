@@ -1,13 +1,12 @@
-import '../core/widgets/ap_shape.dart';
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../core/utils/launch.dart';
 import '../core/utils/ui.dart';
+import '../core/widgets/app_kit.dart';
 import '../data.dart';
 import '../services/api_service.dart';
 import '../store.dart';
-import '../theme.dart';
 
 /// DOKU payment sheet: runs checkout, opens the hosted page, polls the status.
 /// Resolves to the paid [Booking], or null when cancelled/expired/closed.
@@ -18,8 +17,6 @@ Future<Booking?> showDokuPaymentSheet(BuildContext context, Booking b, {bool all
     isScrollControlled: true,
     isDismissible: false,
     enableDrag: false,
-    backgroundColor: AP.surface,
-    shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
     builder: (_) => DokuPaymentSheet(booking: b, allowClose: allowClose),
   );
 }
@@ -149,113 +146,80 @@ class _DokuPaymentSheetState extends State<DokuPaymentSheet> {
 
   @override
   Widget build(BuildContext context) {
-    final bottom = MediaQuery.of(context).viewPadding.bottom;
     return PopScope(
       canPop: false,
-      child: Padding(
-        padding: EdgeInsets.fromLTRB(24, 16, 24, 24 + bottom),
-        child: SingleChildScrollView(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 44,
-                height: 4,
-                decoration: BoxDecoration(color: AP.line, borderRadius: BorderRadius.circular(2)),
-              ),
-              const SizedBox(height: 18),
-              if (_phase == _Phase.starting) ..._starting() else if (_phase == _Phase.waiting) ..._waiting() else ..._problem(),
-            ],
-          ),
-        ),
+      child: APSheet(
+        title: switch (_phase) {
+          _Phase.expired => 'Waktu pembayaran habis',
+          _Phase.failed => 'Pembayaran belum bisa dimulai',
+          _ => 'Pembayaran DOKU',
+        },
+        children: switch (_phase) {
+          _Phase.starting => _starting(),
+          _Phase.waiting => _waiting(),
+          _ => _problem(),
+        },
       ),
     );
   }
 
-  List<Widget> _starting() => [
-        const SizedBox(height: 24),
-        const CircularProgressIndicator(),
-        const SizedBox(height: 16),
-        Text('Menyiapkan pembayaran DOKU...', style: TextStyle(color: AP.slate)),
-        const SizedBox(height: 24),
+  List<Widget> _starting() => const [
+        Padding(padding: EdgeInsets.symmetric(vertical: 24), child: Center(child: CircularProgressIndicator())),
+        Text('Menyiapkan pembayaran DOKU...', textAlign: TextAlign.center, style: APText.muted),
       ];
 
   List<Widget> _waiting() => [
-        Text(_b.paymentMethod,
-            style: const TextStyle(fontFamily: 'Display', fontSize: 18.4, fontWeight: FontWeight.w800)),
-        const SizedBox(height: 4),
-        Text('Total tagihan', style: TextStyle(color: AP.slate, fontSize: 12)),
-        Text('Rp${_b.finalPrice}.000',
-            style: TextStyle(fontFamily: 'Display', fontSize: 26, fontWeight: FontWeight.w800, color: AP.ink)),
-        const SizedBox(height: 12),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-          decoration: BoxDecoration(color: AP.lime.withValues(alpha: 0.25), borderRadius: BorderRadius.circular(14)),
-          child: Row(mainAxisSize: MainAxisSize.min, children: [
-            Icon(LucideIcons.timer, size: 14, color: AP.ink),
-            const SizedBox(width: 6),
-            Text('Selesaikan dalam $_mmss',
-                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w700, color: AP.ink)),
+        APCard(
+          color: APColors.cloud,
+          child: Column(children: [
+            APKeyValue('Metode', _b.paymentMethod),
+            APKeyValue('Total tagihan', 'Rp${_b.finalPrice}.000', strong: true),
+            APKeyValue('Selesaikan dalam', _mmss),
           ]),
         ),
         const SizedBox(height: 10),
-        Text(
+        const Text(
           'Selesaikan pembayaran lewat QRIS / Virtual Account di halaman DOKU. '
           'Status diperiksa otomatis setiap 4 detik.',
           textAlign: TextAlign.center,
-          style: TextStyle(color: AP.slate, fontSize: 12, height: 1.4),
+          style: APText.muted,
         ),
-        const SizedBox(height: 18),
-        _primary('Buka halaman pembayaran DOKU', LucideIcons.externalLink,
-            () => APLaunch.open(context, Uri.parse(_url!), failMessage: 'Tidak bisa membuka halaman pembayaran.')),
+        const SizedBox(height: 16),
+        AppButton(
+          label: 'Buka halaman DOKU',
+          icon: LucideIcons.externalLink,
+          onPressed: () => APLaunch.open(context, Uri.parse(_url!), failMessage: 'Tidak bisa membuka halaman pembayaran.'),
+        ),
         const SizedBox(height: 10),
-        SizedBox(
-          width: double.infinity,
-          height: 48,
-          child: OutlinedButton(
-            onPressed: _checking ? null : () => _check(),
-            style: OutlinedButton.styleFrom(
-              side: BorderSide(color: AP.line),
-              shape: const ChamferBorder(br: 10, tl: 10),
-            ),
-            child: _checking
-                ? const SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2))
-                : Text('Saya sudah bayar — cek status',
-                    style: TextStyle(fontWeight: FontWeight.w700, color: AP.ink)),
-          ),
+        AppButton(
+          label: 'Cek status',
+          variant: AppButtonVariant.outline,
+          isLoading: _checking,
+          onPressed: _check,
         ),
-        const SizedBox(height: 4),
         if (widget.allowClose)
-          TextButton(
-              onPressed: _cancelling ? null : () => Navigator.pop(context),
-              child: Text('Bayar nanti', style: TextStyle(color: AP.slate, fontWeight: FontWeight.w600))),
+          TextButton(onPressed: _cancelling ? null : () => Navigator.pop(context), child: const Text('Bayar nanti')),
         _cancelButton(),
       ];
 
   List<Widget> _problem() {
     final expired = _phase == _Phase.expired;
     return [
-      Icon(expired ? LucideIcons.clockAlert : LucideIcons.circleAlert, size: 40, color: AP.slate),
-      const SizedBox(height: 12),
-      Text(expired ? 'Waktu pembayaran habis' : 'Pembayaran belum bisa dimulai',
-          style: const TextStyle(fontFamily: 'Display', fontSize: 18.4, fontWeight: FontWeight.w800)),
-      const SizedBox(height: 8),
       Text(
-        expired
-            ? 'Booking dibatalkan otomatis dan slot dibuka kembali. Silakan pesan ulang.'
-            : _error,
-        textAlign: TextAlign.center,
-        style: TextStyle(color: AP.slate, fontSize: 13, height: 1.4),
+        expired ? 'Booking dibatalkan otomatis dan slot dibuka kembali. Silakan pesan ulang.' : _error,
+        style: APText.muted.copyWith(fontSize: 14),
       ),
-      const SizedBox(height: 18),
+      const SizedBox(height: 16),
       if (expired)
-        _primary('Tutup', LucideIcons.x, () {
-          BookingStore.instance.refresh();
-          Navigator.pop(context);
-        })
+        AppButton(
+          label: 'Tutup',
+          onPressed: () {
+            BookingStore.instance.refresh();
+            Navigator.pop(context);
+          },
+        )
       else ...[
-        _primary('Coba lagi', LucideIcons.refreshCw, _start),
-        const SizedBox(height: 4),
+        AppButton(label: 'Coba lagi', icon: LucideIcons.refreshCw, onPressed: _start),
         _cancelButton(),
       ],
     ];
@@ -263,21 +227,7 @@ class _DokuPaymentSheetState extends State<DokuPaymentSheet> {
 
   Widget _cancelButton() => TextButton(
         onPressed: _cancelling ? null : _cancel,
-        child: Text('Batalkan booking', style: TextStyle(color: AP.slate, fontWeight: FontWeight.w600)),
-      );
-
-  Widget _primary(String label, IconData icon, VoidCallback onTap) => SizedBox(
-        width: double.infinity,
-        height: 52,
-        child: ElevatedButton.icon(
-          onPressed: onTap,
-          icon: Icon(icon, color: AP.ink),
-          label: Text(label, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w800, color: AP.ink)),
-          style: ElevatedButton.styleFrom(
-            backgroundColor: AP.lime,
-            elevation: 0,
-            shape: const ChamferBorder(br: 10, tl: 10),
-          ),
-        ),
+        style: TextButton.styleFrom(foregroundColor: APColors.danger),
+        child: const Text('Batalkan booking'),
       );
 }
